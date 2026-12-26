@@ -19,7 +19,7 @@ const emit = defineEmits<{
 }>()
 
 const { scrollTo } = useLenis()
-const currentActive = ref(props.activeId || (props.tabs[0]?.id ?? 'project'))
+const currentActive = ref(props.activeId || (props.tabs[0]?.id ?? 'genesis'))
 
 watch(() => props.activeId, (newVal) => {
   if (newVal) currentActive.value = newVal

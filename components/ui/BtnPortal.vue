@@ -1,22 +1,32 @@
 <script setup lang="ts">
-// Persistent SIGN IN button matching the reference top-right pill design
-defineProps<{
+// Persistent top-right PORTAL pill: jumps to the Comms Node contact form
+import { useLenis } from '~/composables/useLenis'
+
+const props = defineProps<{
   label?: string
+  target?: string
 }>()
+
+const { scrollTo } = useLenis()
+
+const handleClick = (e: MouseEvent) => {
+  e.preventDefault()
+  scrollTo(props.target || '#chapter-comms')
+}
 </script>
 
 <template>
-  <button
-    type="button"
-    class="btn-signin label-mono"
-    aria-label="Sign In"
+  <a
+    :href="target || '#chapter-comms'"
+    class="btn-portal label-mono"
+    @click="handleClick"
   >
-    {{ label || 'SIGN IN' }}
-  </button>
+    {{ label || 'PORTAL' }}
+  </a>
 </template>
 
 <style scoped>
-.btn-signin {
+.btn-portal {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -33,17 +43,17 @@ defineProps<{
   transition: transform var(--transition-fast), background-color var(--transition-fast), color var(--transition-fast), box-shadow var(--transition-fast);
 }
 
-.btn-signin:hover {
+.btn-portal:hover {
   transform: scale(1.03);
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
 }
 
-.btn-signin:active {
+.btn-portal:active {
   transform: scale(0.97);
 }
 
 @media (max-width: 768px) {
-  .btn-signin {
+  .btn-portal {
     padding: 0.6rem 1.6rem;
     font-size: 1.0rem;
     letter-spacing: 0.08em;

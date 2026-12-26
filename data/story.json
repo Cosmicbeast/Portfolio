@@ -1,85 +1,323 @@
 {
+  "_notes": "World: THE DRIFT — an original setting for this portfolio. Any entry with \"_placeholder\": true is a slot for your real content (projects, experience, links).",
+  "world": {
+    "name": "THE DRIFT",
+    "role": "SIGNALWRIGHT",
+    "handle": "COSMICBEAST",
+    "owner": "ANJISHNU"
+  },
+  "preloader": {
+    "boot": "// BOOTING RELAY",
+    "files": [
+      "relay_map_07.svg",
+      "signalwright_card.jpg",
+      "mission_log.json",
+      "archive_index.dat",
+      "ambient_drone.wav",
+      "comms_node.cfg"
+    ],
+    "soundPrompt": "CLICK ANYWHERE TO ENABLE SOUND",
+    "enterPrompt": "SCROLL OR CLICK TO ENTER THE DRIFT",
+    "mutedLabel": "[ ENTER WITHOUT SOUND ]"
+  },
   "chapters": {
-    "project": {
-      "id": "project",
-      "index": "• 001",
-      "badge": "• DECIMAL CARD",
-      "protagonist": "ANJISHNU PROTO-01",
-      "headline": "A FAMILIAR WORLD... SET ON A DIFFERENT PATH.",
-      "description": "Isolated within the New Eden safe zone, you witness humanity struggling to avoid descending into chaos.",
-      "videoLabel": "SEC_VIDEO_1P",
-      "guardianLabel": "• THE KEEP // GUARDIAN"
+    "genesis": {
+      "id": "genesis",
+      "badge": "• SIGNAL CARD // 001",
+      "alt": "The Signalwright: a portrait with a cyan ocular visor and a holographic wolf aura",
+      "kicker": "THE DRIFT // SIGNAL PROTOCOL 07",
+      "headlineTop": "REBUILD",
+      "headlineBottom": "THE SIGNAL",
+      "tagline": "Story-driven web experiences, engineered to last.",
+      "scrollCue": "SCROLL TO DESCEND"
     },
-    "keep": {
-      "id": "keep",
-      "index": "• 002",
-      "headline": "YOU ARE A KEEPER: AN AGENT OF POWER AND CHANGE IN THIS WORLD.",
-      "subHeadline": "WHAT WILL YOU DO WITH THIS POWER? WILL YOU CHOOSE TO PROTECT OR DESTROY? TO GIVE OR TO TAKE?",
-      "coordinates": "N 38°31' 14\" / E 120°15' 08\"",
-      "altitude": "ALT 3510 M",
-      "reticleLabel": "• KEEPERS SYMBOL"
+    "origin": {
+      "id": "origin",
+      "index": "• 001 // ORIGIN",
+      "headline": "THE NETWORK WENT SILENT. SOMEONE HAD TO REBUILD THE SIGNAL.",
+      "description": "I'm Anjishnu, known on the relay as Cosmicbeast. I design and build web experiences where story, motion and solid engineering share one frame.",
+      "videoLabel": "RELAY_FEED_01",
+      "guardianLabel": "• THE SIGNALWRIGHT // ON DUTY"
     },
-    "collectibles": {
-      "id": "collectibles",
-      "index": "• 003",
-      "watermark": "10K",
-      "category": "• INITIAL COLLECTION",
-      "headline": "10,000 UNIQUE DIGITAL COLLECTIBLES.",
-      "description": "Every Keeper is born, endowed with attributes from a collection of over 400 meticulously hand-painted assets. They are personable, iconic possessions that represent Anjishnu's foundational pillars of evolution, inclusion, and imagination.",
-      "cards": [
-        { "id": "01", "name": "LILAC AURA", "role": "OPERATIVE", "attr": "AURA // FLAME" },
-        { "id": "02", "name": "RESPIRATOR", "role": "VANGUARD", "attr": "GEAR // DATA" },
-        { "id": "03", "name": "CYBER VISOR", "role": "SENTINEL", "attr": "OCULAR // 01" },
-        { "id": "04", "name": "RONIN COLLAR", "role": "INFILTRATOR", "attr": "ARMOR // CARBON" }
+    "signal": {
+      "id": "signal",
+      "index": "• 002 // SIGNAL",
+      "headline": "I BUILD SYSTEMS THAT KEEP THE SIGNAL ALIVE.",
+      "subHeadline": "Clean architecture. Cinematic motion. Interfaces that feel like places, not pages.",
+      "coordinates": "RELAY 07 // ORBIT 412 KM",
+      "altitude": "UPTIME 99.9%",
+      "reticleLabel": "• SIGNALWRIGHT SIGIL",
+      "statsLabel": "• RELAY TELEMETRY",
+      "stats": [
+        {
+          "_placeholder": true,
+          "value": 3,
+          "decimals": 0,
+          "suffix": "+",
+          "label": "YEARS IN THE DRIFT"
+        },
+        {
+          "_placeholder": true,
+          "value": 12,
+          "decimals": 0,
+          "suffix": "",
+          "label": "MISSIONS FLOWN"
+        },
+        {
+          "_placeholder": true,
+          "value": 15,
+          "decimals": 0,
+          "suffix": "+",
+          "label": "TOOLS IN THE ARSENAL"
+        },
+        {
+          "_placeholder": true,
+          "value": 99.9,
+          "decimals": 1,
+          "suffix": "%",
+          "label": "SIGNAL UPTIME"
+        }
       ]
     },
-    "factions": {
-      "id": "factions",
-      "citadelBadge": "• FACTIONS",
-      "citadelTitle": "THE FLOATING RING CITADEL",
-      "overlookIndex": "• 002 • FACTIONS",
-      "overlookTagline": "One world, two factions. Divided in belief, united in purpose.",
-      "prompt": "CLICK & HOLD"
-    },
-    "world": {
-      "id": "world",
-      "wordmark": "KEEPERS",
-      "prompt": "What path will you forge as you become the Keeper of your destiny?",
-      "actionLink": "• BECOME A KEEPER",
+    "missions": {
+      "id": "missions",
+      "index": "• 003 // MISSIONS",
+      "watermark": "OPS",
+      "category": "• MISSION LOG",
+      "headline": "EVERY PROJECT IS A MISSION FLOWN THROUGH THE DRIFT.",
+      "description": "Each card is a mission: a problem, the stack I carried into it, and what came back online. Select one to open its log.",
+      "engagedLabel": "SYSTEM ENGAGED",
       "cards": [
-        { "label": "• THE WORLD", "sub": "TERRAIN // 01" },
-        { "label": "• THE KEEP", "sub": "ENERGY // SPIRE" },
-        { "label": "• FACTION", "sub": "OCULAR // CLOSEUP" }
+        {
+          "id": "01",
+          "name": "THE DRIFT",
+          "role": "PORTFOLIO // LIVE",
+          "attr": "NUXT 3 · GSAP · THREE.JS",
+          "summary": "This site: a cinematic, scroll-driven portfolio with a HUD frame, config-driven parallax, a procedural audio drone and a Three.js particle field.",
+          "href": "https://github.com/Cosmicbeast/Portfolio"
+        },
+        {
+          "_placeholder": true,
+          "id": "02",
+          "name": "CLASSIFIED MISSION",
+          "role": "AWAITING DECLASSIFICATION",
+          "attr": "STACK // TBD",
+          "summary": "Add a real project here: what the problem was, what you built, and the result.",
+          "href": ""
+        },
+        {
+          "_placeholder": true,
+          "id": "03",
+          "name": "CLASSIFIED MISSION",
+          "role": "AWAITING DECLASSIFICATION",
+          "attr": "STACK // TBD",
+          "summary": "Add a real project here: what the problem was, what you built, and the result.",
+          "href": ""
+        },
+        {
+          "_placeholder": true,
+          "id": "04",
+          "name": "CLASSIFIED MISSION",
+          "role": "AWAITING DECLASSIFICATION",
+          "attr": "STACK // TBD",
+          "summary": "Add a real project here: what the problem was, what you built, and the result.",
+          "href": ""
+        }
       ]
+    },
+    "archive": {
+      "id": "archive",
+      "vaultBadge": "• 004 // THE ARCHIVE",
+      "vaultTitle": "THE RELAY VAULT",
+      "vaultCaption": "• SECTOR 07 // SERVICE RECORD",
+      "dossierIndex": "• 004 • DOSSIER",
+      "dossierTagline": "Every mission leaves a record. Decrypt mine.",
+      "prompt": "CLICK & HOLD",
+      "unlockedLabel": "DOSSIER DECRYPTED",
+      "entries": [
+        {
+          "status": "upcoming",
+          "period": "NEXT",
+          "role": "OPEN SLOT",
+          "org": "YOUR TEAM?",
+          "note": "Mission awaiting assignment. Open a channel below."
+        },
+        {
+          "_placeholder": true,
+          "period": "20XX — NOW",
+          "role": "ROLE TITLE",
+          "org": "ORGANISATION",
+          "note": "One line on what you shipped or owned.",
+          "status": "active"
+        },
+        {
+          "_placeholder": true,
+          "period": "20XX — 20XX",
+          "role": "ROLE TITLE",
+          "org": "ORGANISATION",
+          "note": "One line on what you shipped or owned.",
+          "status": "completed"
+        },
+        {
+          "_placeholder": true,
+          "period": "20XX — 20XX",
+          "role": "ROLE TITLE",
+          "org": "ORGANISATION",
+          "note": "One line on what you shipped or owned.",
+          "status": "completed"
+        }
+      ],
+      "statusLabels": {
+        "completed": "COMPLETED",
+        "active": "ACTIVE",
+        "upcoming": "UPCOMING"
+      }
+    },
+    "arsenal": {
+      "id": "arsenal",
+      "wordmark": "ARSENAL",
+      "prompt": "The tools I carry into every mission.",
+      "actionLink": "• OPEN A CHANNEL",
+      "cards": [
+        {
+          "id": "frontend",
+          "label": "• FRONTEND",
+          "title": "FRONTEND",
+          "sub": "VUE // NUXT // TS",
+          "description": "Component-driven interfaces with typed state, accessible markup and design tokens that keep every screen in the same world.",
+          "tag": "INTERFACE • ACCESSIBILITY",
+          "skills": [
+            "Vue 3",
+            "Nuxt 3",
+            "TypeScript",
+            "HTML / CSS",
+            "Design tokens",
+            "Accessibility"
+          ]
+        },
+        {
+          "id": "motion",
+          "label": "• MOTION",
+          "title": "MOTION",
+          "sub": "GSAP // LENIS // THREE.JS",
+          "description": "Scroll-driven storytelling: timelines, layered parallax, smooth scroll and real-time 3D that stays smooth on a mid-range phone.",
+          "tag": "CINEMATIC • PERFORMANCE",
+          "skills": [
+            "GSAP + ScrollTrigger",
+            "Lenis",
+            "Three.js",
+            "Web Audio",
+            "SVG animation"
+          ]
+        },
+        {
+          "_placeholder": true,
+          "id": "systems",
+          "label": "• SYSTEMS",
+          "title": "SYSTEMS",
+          "sub": "NODE // APIS // DATA",
+          "description": "The machinery behind the frame: APIs, data flow and the tooling that gets a build from a laptop to production.",
+          "tag": "BACKEND • DELIVERY",
+          "skills": [
+            "Node.js",
+            "REST APIs",
+            "Data modelling",
+            "Git",
+            "CI / Deploys"
+          ]
+        }
+      ],
+      "tabsLabel": "Tool disciplines",
+      "engagedLabel": "SYSTEM ENGAGED"
+    },
+    "comms": {
+      "id": "comms",
+      "index": "• 005 // COMMS NODE",
+      "headline": "OPEN A CHANNEL.",
+      "lede": "Freelance mission, full-time role or a wild collaboration: send a transmission and it lands straight in my inbox.",
+      "responseTime": "RESPONSE: 24–48 HOURS",
+      "email": "contact@cosmicbeast.dev",
+      "categories": [
+        "Freelance Project",
+        "Full-time Role",
+        "Collaboration",
+        "Other"
+      ],
+      "submitLabel": "TRANSMIT TRANSMISSION"
     },
     "footer": {
-      "sidebarTelemetry": "// INITIALIZING\nNEW FILES IN DATABASE\nSEC_VIDEO_1P",
+      "sidebarTelemetry": "// RELAY ONLINE\nNEW FILES IN ARCHIVE\nRELAY_FEED_01",
+      "status": "[ SYSTEM STATUS: ONLINE // DRIFT SECURE NODE ]",
       "columns": [
         {
-          "title": "• DISCOVER MORE",
+          "title": "• DISCOVER",
           "links": [
-            { "label": "STORY", "href": "#chapter-project" },
-            { "label": "THE KEEP", "href": "#chapter-keep" },
-            { "label": "FACTIONS", "href": "#chapter-factions" },
-            { "label": "THE WORLD", "href": "#chapter-world" }
+            {
+              "label": "GENESIS",
+              "href": "#chapter-genesis"
+            },
+            {
+              "label": "MISSIONS",
+              "href": "#chapter-missions"
+            },
+            {
+              "label": "ARCHIVE",
+              "href": "#chapter-archive"
+            },
+            {
+              "label": "COMMS NODE",
+              "href": "#chapter-comms"
+            }
           ]
         },
         {
-          "title": "• JOIN THE CONVERSATION",
+          "title": "• CONNECT",
           "links": [
-            { "label": "TWITTER / X", "href": "https://twitter.com/anjishnu" },
-            { "label": "DISCORD SERVER", "href": "https://discord.gg/anjishnu" },
-            { "label": "GITHUB REPO", "href": "https://github.com/Cosmicbeast/Portfolio" }
+            {
+              "label": "GITHUB",
+              "href": "https://github.com/Cosmicbeast"
+            },
+            {
+              "_placeholder": true,
+              "label": "LINKEDIN",
+              "href": "https://www.linkedin.com/"
+            },
+            {
+              "_placeholder": true,
+              "label": "X / TWITTER",
+              "href": "https://x.com/"
+            }
           ]
         },
         {
-          "title": "• MORE DETAILS",
-          "contactEmail": "CONTACT@COSMICBEAST.IO",
-          "ctaButton": "DOWNLOAD BRAND BOOK"
+          "title": "• DIRECT LINE",
+          "contactEmail": "contact@cosmicbeast.dev",
+          "ctaButton": "DOWNLOAD DOSSIER (CV)",
+          "ctaHref": ""
         }
       ],
       "wordmark": "ANJISHNU",
-      "copyright": "© 2026 ANJISHNU. ALL RIGHTS RESERVED."
+      "copyright": "© 2026 ANJISHNU // THE DRIFT"
     }
+  },
+  "bridge": {
+    "marquee": [
+      [
+        "THE DRIFT",
+        "SIGNAL RESTORED",
+        "THE DRIFT",
+        "SIGNAL RESTORED"
+      ],
+      [
+        "DESIGN",
+        "MOTION",
+        "ENGINEERING",
+        "STORY",
+        "DESIGN",
+        "MOTION",
+        "ENGINEERING",
+        "STORY"
+      ]
+    ]
   }
 }

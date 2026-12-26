@@ -1,5 +1,5 @@
 <script setup lang="ts">
-// TheFooterMonoliths: Chapter 09 Rising Monolithic Exit Footer with Monumental ANJISHNU Wordmark
+// TheFooterMonoliths: exit footer with rising monolith columns and the monumental owner wordmark
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useStoryState } from '~/composables/useStoryState'
@@ -25,11 +25,11 @@ onMounted(() => {
       start: 'top 60%',
       onEnter: () => {
         setTheme('dark')
-        setChapter('world')
+        setChapter('arsenal')
       },
       onEnterBack: () => {
         setTheme('dark')
-        setChapter('world')
+        setChapter('arsenal')
       }
     })
 
@@ -48,7 +48,7 @@ onUnmounted(() => {
     id="site-footer"
     ref="footerRef"
     class="stage-footer-monoliths theme-dark"
-    aria-label="Chapter 09: Exit Footer"
+    aria-label="Exit Footer"
   >
     <div class="footer-container">
       <!-- Top Telemetry Stream -->
@@ -56,7 +56,7 @@ onUnmounted(() => {
         <span class="telemetry-mono text-muted whitespace-pre-line">
           {{ footer.sidebarTelemetry }}
         </span>
-        <span class="telemetry-mono text-accent">[ SYSTEM SECURE // 2026 ]</span>
+        <span class="telemetry-mono text-accent">{{ footer.status }}</span>
       </div>
 
       <!-- 3 Rising Black Monolithic Columns -->
@@ -93,13 +93,19 @@ onUnmounted(() => {
           <a :href="`mailto:${footer.columns[2].contactEmail}`" class="footer-email label-mono">
             {{ footer.columns[2].contactEmail }}
           </a>
-          <button type="button" class="btn-dossier label-mono" aria-label="Download Project Dossier">
+          <a
+            v-if="footer.columns[2].ctaHref"
+            :href="footer.columns[2].ctaHref"
+            class="btn-dossier label-mono"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
             {{ footer.columns[2].ctaButton }}
-          </button>
+          </a>
         </div>
       </div>
 
-      <!-- Monumental Brutalist ANJISHNU Wordmark -->
+      <!-- Monumental Brutalist Owner Wordmark -->
       <div class="footer-wordmark-wrapper" aria-hidden="true">
         <span class="footer-wordmark">{{ footer.wordmark }}</span>
       </div>

@@ -2,7 +2,7 @@
 // Persistent HUD Frame overlay adhering strictly to the reference recording
 import HudNavTabs from '~/components/hud/HudNavTabs.vue'
 import HudProgressBar from '~/components/hud/HudProgressBar.vue'
-import BtnSignIn from '~/components/ui/BtnSignIn.vue'
+import BtnPortal from '~/components/ui/BtnPortal.vue'
 import CrosshairReticle from '~/components/ui/CrosshairReticle.vue'
 import AudioIndicator from '~/components/ui/AudioIndicator.vue'
 import TheMenu from '~/components/nav/TheMenu.vue'
@@ -62,9 +62,9 @@ const toggleMenu = () => {
         />
       </div>
 
-      <!-- Right: Persistent Sign In Pill -->
+      <!-- Right: Persistent Portal Pill (jumps to the Comms Node) -->
       <div class="hud-header__right">
-        <BtnSignIn :label="navData.auth.label" />
+        <BtnPortal :label="navData.portal.label" :target="navData.portal.target" />
       </div>
 
       <!-- Bottom Horizontal Scroll Progress Bar -->

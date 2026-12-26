@@ -1,84 +1,31 @@
 <script setup lang="ts">
-// SectionHero: Chapter 01 Hero Genesis stage matching refer.mp4 reference recording
+// SectionHero: Chapter 01 Genesis stage. The intro timeline waits for the preloader to hand over.
 import gsap from 'gsap'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import FolderTabCard from '~/components/cards/FolderTabCard.vue'
 import { useParallax } from '~/composables/useParallax'
+import { useStoryState } from '~/composables/useStoryState'
+import storyData from '~/data/story.json'
 
 const heroStageRef = ref<HTMLElement | null>(null)
 const bgLayerRef = ref<HTMLElement | null>(null)
 const centerpieceRef = ref<HTMLElement | null>(null)
 const { initSectionParallax } = useParallax()
+const { isEntered } = useStoryState()
 let ctx: gsap.Context | null = null
+let introTl: gsap.core.Timeline | null = null
+let stopEnterWatch: (() => void) | null = null
 
 onMounted(() => {
   if (!import.meta.client) return
 
   ctx = gsap.context(() => {
     const tl = gsap.timeline({
+      paused: true,
       defaults: { ease: 'power3.out' }
     })
+    introTl = tl
 
-    // Layer 1: Global HUD Viewport Frame & Outer Border
-    tl.fromTo(
-      '.hud-outer-border',
-      { opacity: 0, scale: 0.985 },
-      { opacity: 1, scale: 1, duration: 0.8, ease: 'power2.out' },
-      0
-    )
-
-    // Layer 2: Header Divider Line and Progress Track
-    tl.fromTo(
-      '.hud-header',
-      { opacity: 0, y: -20 },
-      { opacity: 1, y: 0, duration: 0.7, ease: 'power2.out' },
-      0.15
-    )
-
-    tl.fromTo(
-      '.hud-progress-track',
-      { scaleX: 0, transformOrigin: 'left center' },
-      { scaleX: 1, duration: 0.8, ease: 'power3.inOut' },
-      0.25
-    )
-
-    // Layer 3: Top Navigation Items & Hamburger Icon
-    tl.fromTo(
-      '.hud-burger-btn',
-      { opacity: 0, x: -16 },
-      { opacity: 1, x: 0, duration: 0.5 },
-      0.3
-    )
-
-    tl.fromTo(
-      '.tab-item',
-      { opacity: 0, y: -12 },
-      { opacity: 1, y: 0, stagger: 0.06, duration: 0.5 },
-      0.35
-    )
-
-    tl.fromTo(
-      '.btn-signin',
-      { opacity: 0, scale: 0.85 },
-      { opacity: 1, scale: 1, duration: 0.5, ease: 'back.out(1.5)' },
-      0.4
-    )
-
-    // Layer 4: Left HUD Rail (Crosshair Reticle & Audio Indicator)
-    tl.fromTo(
-      '.hud-left-rail__reticle',
-      { opacity: 0, scale: 0.4, rotation: -90 },
-      { opacity: 0.85, scale: 1, rotation: 0, duration: 0.8, ease: 'back.out(1.4)' },
-      0.45
-    )
-
-    tl.fromTo(
-      '.hud-left-rail__bottom',
-      { opacity: 0, y: 24 },
-      { opacity: 1, y: 0, duration: 0.6 },
-      0.55
-    )
-
+    // HUD frame tweens live with the frame itself: selectors here are scoped to the hero stage
     // Layer 5: Hero Atmosphere Background Layer
     if (bgLayerRef.value) {
       tl.fromTo(
@@ -111,22 +58,64 @@ onMounted(() => {
       0.65
     )
 
+    // Layer 7: Headline split, far ridge rise, near ridge rise, scroll cue
+    tl.fromTo(
+      '.hero-headline__kicker, .hero-headline__tagline',
+      { opacity: 0, y: 16 },
+      { opacity: 1, y: 0, stagger: 0.12, duration: 0.7 },
+      0.5
+    )
+
+    tl.fromTo(
+      '.hero-headline__line',
+      { yPercent: 110 },
+      { yPercent: 0, stagger: 0.12, duration: 1.1, ease: 'power4.out' },
+      0.35
+    )
+
+    tl.fromTo(
+      '.hero-ridge--far',
+      { yPercent: 18, opacity: 0 },
+      { yPercent: 0, opacity: 1, duration: 1.4, ease: 'power2.out' },
+      0.25
+    )
+
+    tl.fromTo(
+      '.hero-ridge--near',
+      { yPercent: 40 },
+      { yPercent: 0, duration: 1.2, ease: 'power3.out' },
+      0.5
+    )
+
+    tl.fromTo(
+      '.hero-scroll-cue',
+      { opacity: 0 },
+      { opacity: 1, duration: 0.6 },
+      1.1
+    )
+
     // Layered Parallax System driven by parallax-config.json
-    initSectionParallax('chapter-project', heroStageRef.value)
+    initSectionParallax('chapter-genesis', heroStageRef.value)
   }, heroStageRef.value ?? undefined)
+
+  // Play the intro once the visitor has entered through the preloader
+  stopEnterWatch = watch(isEntered, (entered) => {
+    if (entered) introTl?.play()
+  }, { immediate: true })
 })
 
 onUnmounted(() => {
+  stopEnterWatch?.()
   ctx?.revert()
 })
 </script>
 
 <template>
   <section
-    id="chapter-project"
+    id="chapter-genesis"
     ref="heroStageRef"
     class="stage-hero"
-    aria-label="Chapter 01: Hero Genesis Stage"
+    aria-label="Chapter 01: Genesis"
   >
     <!-- Atmospheric Painted Lavender Sky & Distant Mountain Horizon -->
     <div
@@ -145,14 +134,56 @@ onUnmounted(() => {
       <div class="hero-bg-mist" />
     </div>
 
+    <!-- Depth layer: far ridge silhouette -->
+    <svg
+      class="hero-ridge hero-ridge--far"
+      viewBox="0 0 1440 320"
+      preserveAspectRatio="none"
+      aria-hidden="true"
+    >
+      <path
+        d="M0 320 L0 210 L90 170 L170 196 L260 120 L350 168 L430 140 L520 70 L610 150 L700 118 L790 160 L880 96 L980 150 L1060 126 L1150 180 L1240 110 L1330 160 L1440 130 L1440 320 Z"
+        fill="#C9BFEA"
+      />
+    </svg>
+
+    <!-- Headline layer: sits behind the card, splits around it -->
+    <div class="hero-headline">
+      <span class="hero-headline__kicker label-mono">{{ storyData.chapters.genesis.kicker }}</span>
+      <h1 class="hero-headline__title">
+        <span class="hero-headline__mask"><span class="hero-headline__line">{{ storyData.chapters.genesis.headlineTop }}</span></span>
+        <span class="hero-headline__mask"><span class="hero-headline__line hero-headline__line--outline">{{ storyData.chapters.genesis.headlineBottom }}</span></span>
+      </h1>
+      <p class="hero-headline__tagline font-mono">{{ storyData.chapters.genesis.tagline }}</p>
+    </div>
+
     <!-- Centered Hero Centerpiece Stage -->
     <div ref="centerpieceRef" class="stage-hero__centerpiece">
       <FolderTabCard
-        badge="• DECIMAL CARD"
+        :badge="storyData.chapters.genesis.badge"
         image="/images/hero-protagonist.jpg"
-        alt="Anjishnu Protagonist with Cyan Visor and Holographic Wolf Spirit"
+        :alt="storyData.chapters.genesis.alt"
         :interactive="true"
       />
+    </div>
+
+    <!-- Depth layer: near ridge (foreground rocks) overlapping the card base -->
+    <svg
+      class="hero-ridge hero-ridge--near"
+      viewBox="0 0 1440 200"
+      preserveAspectRatio="none"
+      aria-hidden="true"
+    >
+      <path
+        d="M0 200 L0 120 L120 90 L200 128 L300 70 L380 118 L470 104 L540 140 L900 140 L980 96 L1070 124 L1150 64 L1250 112 L1340 82 L1440 110 L1440 200 Z"
+        fill="#2E2442"
+      />
+      <path d="M300 70 L380 118 L340 120 Z M1150 64 L1250 112 L1200 116 Z" fill="#C0FB50" opacity="0.35" />
+    </svg>
+
+    <div class="hero-scroll-cue label-mono" aria-hidden="true">
+      <span class="hero-scroll-cue__line" />
+      {{ storyData.chapters.genesis.scrollCue }}
     </div>
   </section>
 </template>
@@ -231,6 +262,116 @@ onUnmounted(() => {
   width: 100%;
 }
 
+/* Depth ridges */
+.hero-ridge {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  pointer-events: none;
+}
+
+.hero-ridge--far {
+  bottom: 14vh;
+  height: 30vh;
+  z-index: 2;
+  opacity: 0.9;
+}
+
+.hero-ridge--near {
+  bottom: -1px;
+  height: 18vh;
+  min-height: 10.0rem;
+  z-index: 6;
+}
+
+/* Headline layer */
+.hero-headline {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.6rem;
+  padding-top: var(--menu-height);
+  text-align: center;
+  pointer-events: none;
+}
+
+.hero-headline__kicker {
+  color: #2E2442;
+}
+
+.hero-headline__title {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 0;
+  font-size: clamp(6.4rem, 15vw, 24.0rem);
+  line-height: 0.82;
+  letter-spacing: -0.06em;
+  color: #2E2442;
+}
+
+.hero-headline__mask {
+  display: block;
+  overflow: hidden;
+  padding: 0 0.04em;
+}
+
+.hero-headline__line {
+  display: block;
+}
+
+.hero-headline__line--outline {
+  color: transparent;
+  -webkit-text-stroke: 2px #2E2442;
+}
+
+.hero-headline__tagline {
+  margin: 0;
+  max-width: 36.0rem;
+  font-size: 1.2rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(46, 36, 66, 0.7);
+}
+
+/* Scroll cue */
+.hero-scroll-cue {
+  position: absolute;
+  left: 50%;
+  bottom: 2.4rem;
+  z-index: 7;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.0rem;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.hero-scroll-cue__line {
+  width: 1px;
+  height: 3.2rem;
+  background: linear-gradient(to bottom, transparent, var(--color-accent-green));
+  animation: cue-drop 1.8s var(--ease-cinematic) infinite;
+  transform-origin: top;
+}
+
+@keyframes cue-drop {
+  0% { transform: scaleY(0); }
+  60% { transform: scaleY(1); opacity: 1; }
+  100% { transform: scaleY(1); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-scroll-cue__line {
+    animation: none;
+  }
+}
+
 /* Responsive adjustments */
 @media (max-width: 768px) {
   .stage-hero {
@@ -239,8 +380,26 @@ onUnmounted(() => {
     padding-bottom: 3rem;
   }
 
-  .hero-bottom-cue {
+  .hero-scroll-cue {
     display: none;
+  }
+
+  .hero-headline {
+    justify-content: flex-start;
+    padding-top: calc(var(--menu-height) + 2.4rem);
+  }
+
+  .hero-headline__title {
+    font-size: clamp(5.2rem, 19vw, 9.6rem);
+  }
+
+  .hero-headline__tagline {
+    display: none;
+  }
+
+  .hero-ridge--far {
+    bottom: 10vh;
+    height: 22vh;
   }
 }
 </style>

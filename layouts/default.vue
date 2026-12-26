@@ -2,6 +2,7 @@
 // Default layout housing the persistent HUD Frame and smooth-scrolling content
 import TheHudFrame from '~/components/hud/TheHudFrame.vue'
 import SmoothScroll from '~/components/layout/SmoothScroll.vue'
+import ThePreloader from '~/components/layout/ThePreloader.vue'
 import { useStoryState } from '~/composables/useStoryState'
 
 const { activeChapter, currentTheme } = useStoryState()
@@ -12,6 +13,9 @@ const { activeChapter, currentTheme } = useStoryState()
     class="layout-hud-default"
     :class="[currentTheme === 'dark' ? 'theme-dark' : 'theme-light']"
   >
+    <!-- Boot screen: loading %, then enter with or without sound -->
+    <ThePreloader />
+
     <!-- Persistent Viewport HUD Frame -->
     <TheHudFrame :active-tab="activeChapter" />
 

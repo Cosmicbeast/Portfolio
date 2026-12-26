@@ -1,5 +1,5 @@
 <script setup lang="ts">
-// SectionKeepTelemetry: Chapter 03 & 04 Panoramic Telemetry & Philosophical Choice
+// SectionSignal: Chapter 02 panoramic telemetry with the core philosophy statement
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useStoryState } from '~/composables/useStoryState'
@@ -10,6 +10,10 @@ const sectionRef = ref<HTMLElement | null>(null)
 const headlineRef = ref<HTMLElement | null>(null)
 const subheadlineRef = ref<HTMLElement | null>(null)
 const droneRef = ref<HTMLElement | null>(null)
+const stats = storyData.chapters.signal.stats
+const formatStat = (value: number, decimals: number) => value.toFixed(decimals)
+// SSR renders the final values; the client rewinds to zero and counts up on first view
+const statValues = ref<string[]>(stats.map((s) => formatStat(s.value, s.decimals)))
 const { setChapter, setTheme } = useStoryState()
 const { initSectionParallax } = useParallax()
 let ctx: gsap.Context | null = null
@@ -24,18 +28,18 @@ onMounted(() => {
       start: 'top 40%',
       end: 'bottom 40%',
       onEnter: () => {
-        setChapter('keep')
+        setChapter('genesis')
         setTheme('dark')
       },
       onEnterBack: () => {
-        setChapter('keep')
+        setChapter('genesis')
         setTheme('dark')
       },
       onLeave: () => {
         setTheme('light')
       },
       onLeaveBack: () => {
-        setChapter('project')
+        setChapter('genesis')
         setTheme('light')
       }
     })
@@ -44,7 +48,7 @@ onMounted(() => {
     if (prefersReducedMotion) return
 
     // Layered Parallax System driven by parallax-config.json
-    initSectionParallax('chapter-keep', sectionRef.value)
+    initSectionParallax('chapter-signal', sectionRef.value)
 
     if (subheadlineRef.value) {
       gsap.fromTo(
@@ -63,6 +67,43 @@ onMounted(() => {
         }
       )
     }
+
+    // Stat blocks: count up once when the telemetry row enters view
+    statValues.value = stats.map((s) => formatStat(0, s.decimals))
+    stats.forEach((stat, i) => {
+      const counter = { n: 0 }
+      gsap.to(counter, {
+        n: stat.value,
+        duration: 1.8,
+        delay: i * 0.12,
+        ease: 'power3.out',
+        scrollTrigger: {
+          trigger: '.telemetry-stats',
+          start: 'top 85%',
+          once: true
+        },
+        onUpdate: () => {
+          statValues.value[i] = formatStat(counter.n, stat.decimals)
+        }
+      })
+    })
+
+    gsap.fromTo(
+      '.telemetry-stat',
+      { opacity: 0, y: 24 },
+      {
+        opacity: 1,
+        y: 0,
+        stagger: 0.1,
+        duration: 0.8,
+        ease: 'power3.out',
+        scrollTrigger: {
+          trigger: '.telemetry-stats',
+          start: 'top 85%',
+          once: true
+        }
+      }
+    )
 
     // TERTIARY: Contour wireframe pulse / sweep
     gsap.to('.contour-path-1', {
@@ -83,10 +124,10 @@ onUnmounted(() => {
 
 <template>
   <section
-    id="chapter-keep"
+    id="chapter-signal"
     ref="sectionRef"
     class="stage-telemetry"
-    aria-label="Chapter 03: The Keep Telemetry"
+    aria-label="Chapter 02: Signal"
   >
     <!-- Panoramic Mountain Sunset Painted Vista Background -->
     <div class="telemetry-bg-art" aria-hidden="true">
@@ -104,28 +145,45 @@ onUnmounted(() => {
     <div class="telemetry-inner">
       <!-- Top Readout: Chapter Index and Coordinates -->
       <div class="telemetry-top flex justify-between">
-        <span class="label-mono telemetry-white">{{ storyData.chapters.keep.index }}</span>
+        <span class="label-mono telemetry-white">{{ storyData.chapters.signal.index }}</span>
         <div class="telemetry-coords telemetry-mono">
-          <span>{{ storyData.chapters.keep.coordinates }}</span>
-          <span class="telemetry-alt">{{ storyData.chapters.keep.altitude }}</span>
+          <span>{{ storyData.chapters.signal.coordinates }}</span>
+          <span class="telemetry-alt">{{ storyData.chapters.signal.altitude }}</span>
         </div>
       </div>
 
       <!-- Center Monumental Philosophical Statement -->
       <div class="telemetry-center">
         <h2 ref="headlineRef" class="display-h1 telemetry-headline">
-          {{ storyData.chapters.keep.headline }}
+          {{ storyData.chapters.signal.headline }}
         </h2>
         <p ref="subheadlineRef" class="telemetry-subheadline">
-          {{ storyData.chapters.keep.subHeadline }}
+          {{ storyData.chapters.signal.subHeadline }}
         </p>
+      </div>
+
+      <!-- Stat Blocks: relay telemetry with count-up -->
+      <div class="telemetry-stats-wrap">
+        <span class="label-mono telemetry-white">{{ storyData.chapters.signal.statsLabel }}</span>
+        <dl class="telemetry-stats">
+          <div
+            v-for="(stat, i) in stats"
+            :key="stat.label"
+            class="telemetry-stat"
+          >
+            <dt class="telemetry-mono telemetry-stat__label">{{ stat.label }}</dt>
+            <dd class="telemetry-stat__value">
+              <span class="telemetry-stat__number">{{ statValues[i] }}</span><span class="telemetry-stat__suffix">{{ stat.suffix }}</span>
+            </dd>
+          </div>
+        </dl>
       </div>
 
       <!-- Bottom Status Bar and 3D Contour Wireframe Graph -->
       <div class="telemetry-bottom flex justify-between items-center">
         <div class="flex items-center gap-3">
           <span class="telemetry-symbol-dot">•</span>
-          <span class="telemetry-mono telemetry-white">{{ storyData.chapters.keep.reticleLabel }}</span>
+          <span class="telemetry-mono telemetry-white">{{ storyData.chapters.signal.reticleLabel }}</span>
         </div>
 
         <!-- 3D Contour Wireframe Graph SVG -->
@@ -250,6 +308,51 @@ onUnmounted(() => {
   max-width: 68.0rem;
 }
 
+.telemetry-stats-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 2.0rem;
+}
+
+.telemetry-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  margin: 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.telemetry-stat {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+  gap: 1.2rem;
+  padding: 2.4rem 2.4rem 0 0;
+}
+
+.telemetry-stat + .telemetry-stat {
+  padding-left: 2.4rem;
+  border-left: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.telemetry-stat__label {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.telemetry-stat__value {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(4.0rem, 6vw, 8.8rem);
+  line-height: 0.9;
+  letter-spacing: -0.05em;
+  color: #FFFFFF;
+  font-variant-numeric: tabular-nums;
+}
+
+.telemetry-stat__suffix {
+  color: var(--color-accent-green);
+}
+
 .telemetry-symbol-dot {
   color: var(--color-accent-green);
   font-size: 1.4rem;
@@ -275,6 +378,21 @@ onUnmounted(() => {
   }
   .contour-mesh {
     display: none;
+  }
+  .telemetry-stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .telemetry-stat,
+  .telemetry-stat + .telemetry-stat {
+    padding: 2.0rem 1.6rem 2.0rem 0;
+    border-left: none;
+  }
+  .telemetry-stat:nth-child(even) {
+    padding-left: 1.6rem;
+    border-left: 1px solid rgba(255, 255, 255, 0.3);
+  }
+  .telemetry-stat:nth-child(n + 3) {
+    border-top: 1px solid rgba(255, 255, 255, 0.3);
   }
 }
 </style>

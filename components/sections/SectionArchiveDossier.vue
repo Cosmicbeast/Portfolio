@@ -1,5 +1,5 @@
 <script setup lang="ts">
-// SectionFactionsOverlook: Chapter 06B Balcony Overlook with interactive Click & Hold reticle
+// SectionArchiveDossier: Chapter 04B dossier overlook with click & hold decrypt reticle revealing the service record
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useStoryState } from '~/composables/useStoryState'
@@ -7,6 +7,10 @@ import { useParallax } from '~/composables/useParallax'
 import storyData from '~/data/story.json'
 
 const sectionRef = ref<HTMLElement | null>(null)
+const entries = storyData.chapters.archive.entries as Array<
+  (typeof storyData.chapters.archive.entries)[number] & { status: 'completed' | 'active' | 'upcoming' }
+>
+const statusLabels = storyData.chapters.archive.statusLabels
 const holdProgress = ref(0)
 const isHolding = ref(false)
 const holdUnlocked = ref(false)
@@ -48,11 +52,11 @@ onMounted(() => {
       start: 'top 50%',
       end: 'bottom 50%',
       onEnter: () => {
-        setChapter('factions')
+        setChapter('archive')
         setTheme('dark')
       },
       onEnterBack: () => {
-        setChapter('factions')
+        setChapter('archive')
         setTheme('dark')
       },
       onLeave: () => {
@@ -64,7 +68,7 @@ onMounted(() => {
     })
 
     // Cinematic scroll-triggered depth parallax driven by central config
-    initSectionParallax('chapter-factions-overlook', sectionRef.value)
+    initSectionParallax('chapter-archive-dossier', sectionRef.value)
   }, sectionRef.value)
 })
 
@@ -76,17 +80,17 @@ onUnmounted(() => {
 
 <template>
   <section
-    id="chapter-factions-overlook"
+    id="chapter-archive-dossier"
     ref="sectionRef"
     class="stage-overlook"
-    aria-label="Chapter 06B: Factions Balcony Overlook"
+    aria-label="Chapter 04B: Archive Dossier"
   >
     <div class="overlook-inner">
       <!-- Header Info -->
       <div class="overlook-header text-center">
-        <span class="label-mono text-white">{{ storyData.chapters.factions.overlookIndex }}</span>
+        <span class="label-mono text-white">{{ storyData.chapters.archive.dossierIndex }}</span>
         <h2 class="display-h2 overlook-title text-white">
-          {{ storyData.chapters.factions.overlookTagline }}
+          {{ storyData.chapters.archive.dossierTagline }}
         </h2>
       </div>
 
@@ -94,7 +98,7 @@ onUnmounted(() => {
       <div class="overlook-stage-canvas">
         <!-- Midground Character -->
         <div class="overlook-character-bg">
-          <svg viewBox="0 0 240 360" fill="none" class="char-bg-svg" aria-label="Silver Warrior">
+          <svg viewBox="0 0 240 360" fill="none" class="char-bg-svg" aria-label="Relay Sentinel">
             <circle cx="120" cy="110" r="40" fill="#E8E2F2" />
             <path d="M80 180 L160 180 L180 360 L60 360 Z" fill="#241E34" />
             <!-- Giant staff -->
@@ -105,7 +109,7 @@ onUnmounted(() => {
 
         <!-- Foreground Character -->
         <div class="overlook-character-fg">
-          <svg viewBox="0 0 280 400" fill="none" class="char-fg-svg" aria-label="Faction Leader">
+          <svg viewBox="0 0 280 400" fill="none" class="char-fg-svg" aria-label="Archive Courier">
             <defs>
               <linearGradient id="pinkLeaderHair" x1="0" y1="0" x2="1" y2="1">
                 <stop offset="0%" stop-color="#FF7597" />
@@ -127,7 +131,7 @@ onUnmounted(() => {
             type="button"
             class="click-hold-reticle"
             :class="{ 'is-holding': isHolding, 'is-unlocked': holdUnlocked }"
-            aria-label="Click and hold to unlock faction dossier"
+            aria-label="Click and hold to decrypt the service dossier"
             @mousedown="startHold"
             @mouseup="cancelHold"
             @mouseleave="cancelHold"
@@ -164,11 +168,36 @@ onUnmounted(() => {
 
             <!-- Monospace Prompt -->
             <span class="reticle-prompt label-mono">
-              {{ holdUnlocked ? 'DOSSIER UNLOCKED' : (isHolding ? 'HOLDING...' : storyData.chapters.factions.prompt) }}
+              {{ holdUnlocked ? storyData.chapters.archive.unlockedLabel : (isHolding ? 'HOLDING...' : storyData.chapters.archive.prompt) }}
             </span>
           </button>
         </div>
       </div>
+
+      <!-- Decrypted Service Record (revealed after a successful hold) -->
+      <Transition name="dossier-reveal">
+        <ol v-if="holdUnlocked" class="dossier-record" aria-label="Service record">
+          <li
+            v-for="(entry, i) in entries"
+            :key="`${entry.period}-${i}`"
+            class="dossier-entry"
+            :class="`is-${entry.status}`"
+            :style="{ '--entry-delay': `${i * 0.08}s` }"
+          >
+            <div class="dossier-entry__aside">
+              <span class="telemetry-mono dossier-entry__period">{{ entry.period }}</span>
+              <span class="label-mono dossier-status" :class="`dossier-status--${entry.status}`">
+                <span class="dossier-status__dot" aria-hidden="true" />
+                {{ statusLabels[entry.status] }}
+              </span>
+            </div>
+            <div class="dossier-entry__body">
+              <span class="label-mono dossier-entry__role">{{ entry.role }} // {{ entry.org }}</span>
+              <p class="dossier-entry__note">{{ entry.note }}</p>
+            </div>
+          </li>
+        </ol>
+      </Transition>
     </div>
   </section>
 </template>
@@ -300,6 +329,129 @@ onUnmounted(() => {
   color: #FFFFFF;
   text-align: center;
   padding: 0 0.8rem;
+}
+
+/* Decrypted Service Record */
+.dossier-record {
+  width: 100%;
+  max-width: 80.0rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+.dossier-entry {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.8rem;
+  padding: 2.0rem 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.25);
+  animation: dossier-line-in 0.6s var(--ease-cinematic) both;
+  animation-delay: var(--entry-delay, 0s);
+}
+
+@media (min-width: 768px) {
+  .dossier-entry {
+    grid-template-columns: 18.0rem 1fr;
+    gap: 3.2rem;
+  }
+}
+
+.dossier-entry__aside {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.0rem;
+}
+
+.dossier-entry__period {
+  color: var(--color-accent-green);
+}
+
+/* Status states: Completed / Active / Upcoming */
+.dossier-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 0.4rem 1.0rem;
+  border-radius: 9999px;
+  font-size: 1.0rem;
+  border: 1px solid transparent;
+}
+
+.dossier-status__dot {
+  width: 0.7rem;
+  height: 0.7rem;
+  border-radius: 50%;
+  background-color: currentColor;
+}
+
+.dossier-status--active {
+  color: #000000;
+  background-color: var(--color-accent-green);
+}
+
+.dossier-status--active .dossier-status__dot {
+  animation: status-pulse 1.4s ease-in-out infinite;
+}
+
+.dossier-status--completed {
+  color: rgba(255, 255, 255, 0.75);
+  border-color: rgba(255, 255, 255, 0.35);
+}
+
+.dossier-status--upcoming {
+  color: #FFFFFF;
+  border: 1px dashed rgba(255, 255, 255, 0.6);
+}
+
+.dossier-status--upcoming .dossier-status__dot {
+  background-color: transparent;
+  border: 1px solid currentColor;
+}
+
+.dossier-entry.is-completed .dossier-entry__note {
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.dossier-entry.is-upcoming .dossier-entry__role {
+  color: rgba(255, 255, 255, 0.8);
+}
+
+@keyframes status-pulse {
+  50% { opacity: 0.3; }
+}
+
+.dossier-entry__role {
+  color: #FFFFFF;
+  font-weight: 700;
+}
+
+.dossier-entry__note {
+  margin: 0.6rem 0 0;
+  color: rgba(255, 255, 255, 0.7);
+  line-height: 1.5;
+}
+
+@keyframes dossier-line-in {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.dossier-reveal-enter-active {
+  transition: opacity 0.4s ease;
+}
+
+.dossier-reveal-enter-from {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dossier-entry,
+  .dossier-status--active .dossier-status__dot {
+    animation: none;
+  }
 }
 
 @media (max-width: 768px) {

@@ -26,11 +26,11 @@ onMounted(() => {
       start: 'top center',
       end: 'bottom center',
       onEnter: () => {
-        setChapter('project')
+        setChapter('genesis')
         setTheme('light')
       },
       onEnterBack: () => {
-        setChapter('project')
+        setChapter('genesis')
         setTheme('light')
       }
     })
@@ -57,7 +57,7 @@ onMounted(() => {
     )
 
     // Layered Parallax System driven by parallax-config.json
-    initSectionParallax('chapter-intro', sectionRef.value)
+    initSectionParallax('chapter-origin', sectionRef.value)
   }, sectionRef.value)
 })
 
@@ -68,7 +68,7 @@ onUnmounted(() => {
 
 <template>
   <section
-    id="chapter-intro"
+    id="chapter-origin"
     ref="sectionRef"
     class="stage-intro"
     aria-label="Chapter 02: Narrative Split"
@@ -76,45 +76,45 @@ onUnmounted(() => {
     <div class="intro-grid">
       <!-- Left Column: Story Lore & Video Pill -->
       <div ref="storyColRef" class="intro-col intro-col--story">
-        <span class="label-mono intro-index">{{ storyData.chapters.project.index }}</span>
+        <span class="label-mono intro-index">{{ storyData.chapters.origin.index }}</span>
         <h2 class="display-h1 intro-headline">
-          {{ storyData.chapters.project.headline }}
+          {{ storyData.chapters.origin.headline }}
         </h2>
         
         <!-- Surveillance Media Pill -->
         <div ref="videoPillRef" class="intro-media-pill">
           <div class="pill-scanlines" />
           <div class="pill-runner-figure" />
-          <span class="pill-label telemetry-mono">{{ storyData.chapters.project.videoLabel }}</span>
+          <span class="pill-label telemetry-mono">{{ storyData.chapters.origin.videoLabel }}</span>
         </div>
 
         <p class="intro-copy">
-          {{ storyData.chapters.project.description }}
+          {{ storyData.chapters.origin.description }}
         </p>
       </div>
 
       <!-- Center Column: Secondary Card View -->
       <div class="intro-col intro-col--center">
         <FolderTabCard
-          badge="• DECIMAL CARD"
+          :badge="storyData.chapters.genesis.badge"
           image="/images/hero-protagonist.jpg"
-          alt="Decimal Protagonist Card"
+          alt="Signalwright Relay Card"
           :interactive="true"
         />
       </div>
 
-      <!-- Right Column: Tall Spire Guardian Perspective -->
+      <!-- Right Column: Signalwright on duty at the relay beam -->
       <div ref="guardianColRef" class="intro-col intro-col--guardian">
-        <div class="spire-warrior-card">
-          <div class="spire-warrior-inner">
+        <div class="signalwright-card">
+          <div class="signalwright-inner">
             <AssetSlot
-              asset-id="asset_card_spire_warrior"
-              filename="card-spire-warrior.jpg"
+              asset-id="asset_card_signalwright"
+              filename="card-signalwright.jpg"
               aspect-ratio="9 / 16"
-              alt="Cathedral Spire Guardian Warrior"
+              alt="The Signalwright standing at the relay beam"
               loading="lazy"
             >
-              <svg viewBox="0 0 300 500" fill="none" class="spire-warrior-svg" aria-label="Cathedral Spire Guardian">
+              <svg viewBox="0 0 300 500" fill="none" class="signalwright-svg" aria-label="Signalwright at the relay beam">
                 <defs>
                   <linearGradient id="spireBeamGrad" x1="0" y1="0" x2="0" y2="1">
                     <stop offset="0%" stop-color="#C0FB50" stop-opacity="0.95" />
@@ -126,7 +126,7 @@ onUnmounted(() => {
                     <stop offset="100%" stop-color="#241D35" stop-opacity="0" />
                   </radialGradient>
                 </defs>
-                <!-- Cathedral Energy Spire in background -->
+                <!-- Relay beam in background -->
                 <rect x="90" y="20" width="120" height="480" fill="url(#spireBeamGrad)" opacity="0.4" />
                 <line x1="150" y1="0" x2="150" y2="500" stroke="#C0FB50" stroke-width="2" />
                 <circle cx="150" cy="180" r="80" fill="url(#guardianAura)" />
@@ -139,7 +139,7 @@ onUnmounted(() => {
               </svg>
             </AssetSlot>
           </div>
-          <span class="label-mono spire-card-caption">{{ storyData.chapters.project.guardianLabel }}</span>
+          <span class="label-mono spire-card-caption">{{ storyData.chapters.origin.guardianLabel }}</span>
         </div>
       </div>
     </div>
@@ -257,7 +257,7 @@ onUnmounted(() => {
   justify-content: center;
 }
 
-.spire-warrior-card {
+.signalwright-card {
   position: relative;
   width: 100%;
   max-width: 34.0rem;
@@ -268,12 +268,12 @@ onUnmounted(() => {
 }
 
 @media (min-width: 992px) {
-  .spire-warrior-card {
+  .signalwright-card {
     height: 64.0rem;
   }
 }
 
-.spire-warrior-inner {
+.signalwright-inner {
   width: 100%;
   height: 100%;
   background: radial-gradient(circle at 50% 30%, #DED7F2 0%, #BDB2DC 100%);
@@ -284,11 +284,11 @@ onUnmounted(() => {
   transition: transform var(--transition-normal);
 }
 
-.spire-warrior-inner:hover {
+.signalwright-inner:hover {
   transform: perspective(1000px) rotateY(0deg) rotateX(0deg) scale(1.02);
 }
 
-.spire-warrior-svg {
+.signalwright-svg {
   width: 100%;
   height: 100%;
   object-fit: cover;

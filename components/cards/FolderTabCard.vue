@@ -8,9 +8,9 @@ const props = withDefaults(
     interactive?: boolean
   }>(),
   {
-    badge: '• DECIMAL CARD',
+    badge: '• SIGNAL CARD // 001',
     image: '/images/hero-protagonist.jpg',
-    alt: 'Cyberpunk Protagonist with Cyan Visor and Celestial Holographic Aura',
+    alt: 'The Signalwright: a portrait with a cyan ocular visor and a holographic wolf aura',
     interactive: true
   }
 )

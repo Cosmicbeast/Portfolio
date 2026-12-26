@@ -1,5 +1,5 @@
 <script setup lang="ts">
-// SectionCollectibles: Chapter 05 10,000 Digital Collectibles Horizontal Showcase
+// SectionMissions: Chapter 03 project mission deck with an engaged mission log panel
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useStoryState } from '~/composables/useStoryState'
@@ -13,7 +13,8 @@ const { setChapter, setTheme } = useStoryState()
 const { initSectionParallax } = useParallax()
 let ctx: gsap.Context | null = null
 
-const cards = storyData.chapters.collectibles.cards
+const cards = storyData.chapters.missions.cards
+const activeCard = computed(() => cards[activeIndex.value])
 
 const nextCard = () => {
   if (activeIndex.value < cards.length - 1) activeIndex.value++
@@ -32,11 +33,11 @@ onMounted(() => {
       start: 'top 50%',
       end: 'bottom 50%',
       onEnter: () => {
-        setChapter('project')
+        setChapter('missions')
         setTheme('light')
       },
       onEnterBack: () => {
-        setChapter('project')
+        setChapter('missions')
         setTheme('light')
       }
     })
@@ -45,7 +46,7 @@ onMounted(() => {
     if (prefersReducedMotion) return
 
     // Layered Parallax System driven by parallax-config.json
-    initSectionParallax('chapter-collectibles', sectionRef.value)
+    initSectionParallax('chapter-missions', sectionRef.value)
   }, sectionRef.value)
 })
 
@@ -56,52 +57,52 @@ onUnmounted(() => {
 
 <template>
   <section
-    id="chapter-collectibles"
+    id="chapter-missions"
     ref="sectionRef"
-    class="stage-collectibles"
-    aria-label="Chapter 05: Digital Collectibles"
+    class="stage-missions"
+    aria-label="Chapter 03: Missions"
   >
-    <!-- Giant Brutalist 10K Watermark Layer -->
-    <div class="collectibles-watermark-wrapper" aria-hidden="true">
-      <span class="collectibles-watermark">{{ storyData.chapters.collectibles.watermark }}</span>
+    <!-- Giant Brutalist OPS Watermark Layer -->
+    <div class="missions-watermark-wrapper" aria-hidden="true">
+      <span class="missions-watermark">{{ storyData.chapters.missions.watermark }}</span>
     </div>
 
-    <div class="collectibles-inner">
+    <div class="missions-inner">
       <!-- Section Header Info -->
-      <div class="collectibles-header">
+      <div class="missions-header">
         <div class="flex justify-between items-center w-full">
-          <span class="label-mono">{{ storyData.chapters.collectibles.index }}</span>
-          <span class="label-mono">{{ storyData.chapters.collectibles.category }}</span>
+          <span class="label-mono">{{ storyData.chapters.missions.index }}</span>
+          <span class="label-mono">{{ storyData.chapters.missions.category }}</span>
         </div>
 
-        <h2 class="display-h2 collectibles-headline">
-          {{ storyData.chapters.collectibles.headline }}
+        <h2 class="display-h2 missions-headline">
+          {{ storyData.chapters.missions.headline }}
         </h2>
 
-        <p class="collectibles-desc">
-          {{ storyData.chapters.collectibles.description }}
+        <p class="missions-desc">
+          {{ storyData.chapters.missions.description }}
         </p>
       </div>
 
-      <!-- Fanned Horizontal Collectible Cards Deck -->
-      <div ref="deckRef" class="collectibles-deck">
+      <!-- Fanned Horizontal Mission Cards Deck -->
+      <div ref="deckRef" class="missions-deck">
         <div
           v-for="(card, i) in cards"
           :key="card.id"
           role="button"
           tabindex="0"
           :aria-selected="activeIndex === i"
-          :aria-label="`Select collectible ${card.name} #${card.id}`"
-          class="collectible-card-item"
+          :aria-label="`Open mission ${card.name} #${card.id}`"
+          class="mission-card-item"
           :class="{ 'is-selected': activeIndex === i }"
           @click="activeIndex = i"
           @keydown.enter="activeIndex = i"
           @keydown.space.prevent="activeIndex = i"
         >
           <div class="card-inner">
-            <!-- Stylized Collectible Avatar Art Slot -->
+            <!-- Stylized Mission Emblem Art Slot -->
             <div class="avatar-art-slot">
-              <svg viewBox="0 0 200 240" fill="none" class="avatar-svg" aria-label="Collectible Avatar">
+              <svg viewBox="0 0 200 240" fill="none" class="avatar-svg" aria-label="Mission Emblem">
                 <defs>
                   <linearGradient :id="`cardGrad-${i}`" x1="0" y1="0" x2="1" y2="1">
                     <stop offset="0%" :stop-color="i % 2 === 0 ? '#C0FB50' : '#8CA6FF'" stop-opacity="0.8" />
@@ -128,12 +129,30 @@ onUnmounted(() => {
         </div>
       </div>
 
+      <!-- Engaged Mission Log Panel (selected card detail) -->
+      <div v-if="activeCard" class="mission-log" aria-live="polite">
+        <div class="mission-log__head flex justify-between items-center">
+          <span class="label-mono mission-log__status">● {{ storyData.chapters.missions.engagedLabel }}</span>
+          <span class="telemetry-mono">MISSION #{{ activeCard.id }}</span>
+        </div>
+        <p class="mission-log__summary">{{ activeCard.summary }}</p>
+        <a
+          v-if="activeCard.href"
+          :href="activeCard.href"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="label-mono mission-log__link"
+        >
+          OPEN MISSION FILE ↗
+        </a>
+      </div>
+
       <!-- Chevron Deck Navigation -->
       <div class="deck-nav-controls">
         <button
           type="button"
           class="chevron-btn"
-          aria-label="Previous Collectible"
+          aria-label="Previous Mission"
           :disabled="activeIndex === 0"
           @click="prevCard"
         >
@@ -143,7 +162,7 @@ onUnmounted(() => {
         <button
           type="button"
           class="chevron-btn"
-          aria-label="Next Collectible"
+          aria-label="Next Mission"
           :disabled="activeIndex === cards.length - 1"
           @click="nextCard"
         >
@@ -155,7 +174,7 @@ onUnmounted(() => {
 </template>
 
 <style scoped>
-.stage-collectibles {
+.stage-missions {
   position: relative;
   min-height: 120vh;
   background-color: #DDD8F5;
@@ -165,7 +184,7 @@ onUnmounted(() => {
   transition: background-color var(--transition-theme);
 }
 
-.collectibles-watermark-wrapper {
+.missions-watermark-wrapper {
   position: absolute;
   top: 50%;
   left: 50%;
@@ -176,7 +195,7 @@ onUnmounted(() => {
   text-align: center;
 }
 
-.collectibles-watermark {
+.missions-watermark {
   font-family: var(--font-display);
   font-size: clamp(14.0rem, 36vw, 48.0rem);
   font-weight: 700;
@@ -186,7 +205,7 @@ onUnmounted(() => {
   text-transform: uppercase;
 }
 
-.collectibles-inner {
+.missions-inner {
   position: relative;
   z-index: 2;
   width: 100%;
@@ -197,26 +216,26 @@ onUnmounted(() => {
   gap: 6.4rem;
 }
 
-.collectibles-header {
+.missions-header {
   display: flex;
   flex-direction: column;
   gap: 2.0rem;
   max-width: 68.0rem;
 }
 
-.collectibles-headline {
+.missions-headline {
   margin: 0;
   line-height: 0.96;
 }
 
-.collectibles-desc {
+.missions-desc {
   max-width: 58.0rem;
   color: var(--theme-text-muted);
   line-height: 1.6;
 }
 
 /* Horizontal Fanned Cards Deck */
-.collectibles-deck {
+.missions-deck {
   display: flex;
   gap: 2.4rem;
   overflow-x: auto;
@@ -225,11 +244,11 @@ onUnmounted(() => {
   scrollbar-width: none;
 }
 
-.collectibles-deck::-webkit-scrollbar {
+.missions-deck::-webkit-scrollbar {
   display: none;
 }
 
-.collectible-card-item {
+.mission-card-item {
   flex: 0 0 clamp(24.0rem, 76vw, 32.0rem);
   height: clamp(34.0rem, 42vw, 44.0rem);
   background-color: var(--color-bg-white);
@@ -242,13 +261,13 @@ onUnmounted(() => {
 }
 
 @media (min-width: 992px) {
-  .collectible-card-item {
+  .mission-card-item {
     flex: 0 0 clamp(24.0rem, 26vw, 32.0rem);
   }
 }
 
-.collectible-card-item:hover,
-.collectible-card-item.is-selected {
+.mission-card-item:hover,
+.mission-card-item.is-selected {
   transform: translateY(-8px) scale(1.02);
   box-shadow: 0 24px 56px rgba(94, 75, 139, 0.2);
 }
@@ -297,6 +316,40 @@ onUnmounted(() => {
   color: var(--theme-text-muted);
 }
 
+/* Engaged Mission Log */
+.mission-log {
+  max-width: 68.0rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+  padding: 2.0rem 2.4rem;
+  background-color: rgba(255, 255, 255, 0.6);
+  border: 1px solid var(--theme-lines);
+  border-radius: var(--menu-radius);
+  backdrop-filter: blur(8px);
+}
+
+.mission-log__status {
+  color: var(--theme-text);
+}
+
+.mission-log__summary {
+  color: var(--theme-text-muted);
+  line-height: 1.6;
+  margin: 0;
+}
+
+.mission-log__link {
+  align-self: flex-start;
+  color: var(--theme-text);
+  border-bottom: 1px solid currentColor;
+  transition: opacity var(--transition-fast);
+}
+
+.mission-log__link:hover {
+  opacity: 0.6;
+}
+
 /* Controls */
 .deck-nav-controls {
   display: flex;
@@ -334,11 +387,11 @@ onUnmounted(() => {
 }
 
 @media (max-width: 768px) {
-  .stage-collectibles {
+  .stage-missions {
     padding-top: 10rem;
     padding-bottom: 6rem;
   }
-  .collectibles-watermark {
+  .missions-watermark {
     font-size: clamp(8.0rem, 24vw, 18.0rem);
   }
   .deck-nav-controls {

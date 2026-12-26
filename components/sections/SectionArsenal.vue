@@ -1,5 +1,5 @@
 <script setup lang="ts">
-// SectionWorldKeepers: Chapter 07 & 08 Brutalist Triptych Stage with giant KEEPERS wordmark
+// SectionArsenal: Chapter 05 tabbed arsenal. One discipline at a time, with its skills, under a giant ARSENAL wordmark
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import AssetSlot from '~/components/ui/AssetSlot.vue'
@@ -8,12 +8,35 @@ import { useParallax } from '~/composables/useParallax'
 import storyData from '~/data/story.json'
 
 const sectionRef = ref<HTMLElement | null>(null)
-const card1Ref = ref<HTMLElement | null>(null)
-const card2Ref = ref<HTMLElement | null>(null)
-const card3Ref = ref<HTMLElement | null>(null)
+const tabRefs = ref<HTMLButtonElement[]>([])
+const disciplines = storyData.chapters.arsenal.cards
+const activeIndex = ref(0)
+const active = computed(() => disciplines[activeIndex.value])
 const { setChapter, setTheme } = useStoryState()
 const { initSectionParallax } = useParallax()
 let ctx: gsap.Context | null = null
+
+const pad = (n: number) => String(n).padStart(2, '0')
+
+const selectTab = (i: number, focus = false) => {
+  activeIndex.value = (i + disciplines.length) % disciplines.length
+  if (focus) tabRefs.value[activeIndex.value]?.focus()
+}
+
+// WAI-ARIA tabs keyboard model: arrows move and select, Home/End jump
+const onTabKeydown = (e: KeyboardEvent) => {
+  const keys: Record<string, number> = {
+    ArrowRight: activeIndex.value + 1,
+    ArrowDown: activeIndex.value + 1,
+    ArrowLeft: activeIndex.value - 1,
+    ArrowUp: activeIndex.value - 1,
+    Home: 0,
+    End: disciplines.length - 1
+  }
+  if (!(e.key in keys)) return
+  e.preventDefault()
+  selectTab(keys[e.key], true)
+}
 
 onMounted(() => {
   if (!import.meta.client || !sectionRef.value) return
@@ -24,17 +47,17 @@ onMounted(() => {
       start: 'top 50%',
       end: 'bottom 50%',
       onEnter: () => {
-        setChapter('world')
+        setChapter('arsenal')
         setTheme('light')
       },
       onEnterBack: () => {
-        setChapter('world')
+        setChapter('arsenal')
         setTheme('light')
       }
     })
 
     // Cinematic scroll-triggered depth parallax driven by central config
-    initSectionParallax('chapter-world', sectionRef.value)
+    initSectionParallax('chapter-arsenal', sectionRef.value)
   }, sectionRef.value)
 })
 
@@ -45,104 +68,125 @@ onUnmounted(() => {
 
 <template>
   <section
-    id="chapter-world"
+    id="chapter-arsenal"
     ref="sectionRef"
-    class="stage-keepers"
-    aria-label="Chapter 07: World Keepers"
+    class="stage-arsenal"
+    aria-label="Chapter 05: Arsenal"
   >
-    <!-- Giant Edge-to-Edge Brutalist KEEPERS Watermark -->
-    <div class="keepers-wordmark-wrapper" aria-hidden="true">
-      <span class="keepers-wordmark">{{ storyData.chapters.world.wordmark }}</span>
+    <!-- Giant Edge-to-Edge Brutalist ARSENAL Watermark -->
+    <div class="arsenal-wordmark-wrapper" aria-hidden="true">
+      <span class="arsenal-wordmark">{{ storyData.chapters.arsenal.wordmark }}</span>
     </div>
 
-    <div class="keepers-inner">
+    <div class="arsenal-inner">
       <!-- Top Prompt and Call to Action -->
-      <div class="keepers-header flex justify-between items-start">
-        <p class="keepers-prompt font-mono">
-          {{ storyData.chapters.world.prompt }}
+      <div class="arsenal-header flex justify-between items-start">
+        <p class="arsenal-prompt font-mono">
+          {{ storyData.chapters.arsenal.prompt }}
         </p>
 
-        <a href="#chapter-intro" class="label-mono keepers-action-link">
-          {{ storyData.chapters.world.actionLink }}
+        <a href="#chapter-comms" class="label-mono arsenal-action-link">
+          {{ storyData.chapters.arsenal.actionLink }}
         </a>
       </div>
 
-      <!-- Floating Triptych Perspective Cards -->
-      <div class="keepers-triptych-grid">
-        <!-- Card 1: The World -->
-        <div ref="card1Ref" class="triptych-card card--world">
-          <div class="card-aspect-box">
-            <AssetSlot
-              asset-id="asset_card_world_spire"
-              filename="card-world-spire.jpg"
-              aspect-ratio="4 / 5"
-              alt="Aerial Spire World"
-              loading="lazy"
-            >
-              <svg viewBox="0 0 320 400" fill="none" class="triptych-svg" aria-label="Aerial Spire World">
-                <rect width="320" height="400" fill="#E8E2F5" />
-                <circle cx="160" cy="200" r="100" stroke="#8CA6FF" stroke-width="2" stroke-dasharray="6 4" />
-                <circle cx="160" cy="200" r="50" fill="#2E2442" />
-                <circle cx="160" cy="200" r="8" fill="#C0FB50" />
-              </svg>
-            </AssetSlot>
-          </div>
-          <div class="card-caption flex justify-between items-center">
-            <span class="label-mono">{{ storyData.chapters.world.cards[0].label }}</span>
-            <span class="telemetry-mono">{{ storyData.chapters.world.cards[0].sub }}</span>
-          </div>
+      <div class="arsenal-console">
+        <!-- Discipline Tabs -->
+        <div
+          class="arsenal-tablist"
+          role="tablist"
+          :aria-label="storyData.chapters.arsenal.tabsLabel"
+          aria-orientation="vertical"
+          @keydown="onTabKeydown"
+        >
+          <button
+            v-for="(d, i) in disciplines"
+            :id="`arsenal-tab-${d.id}`"
+            :key="d.id"
+            ref="tabRefs"
+            type="button"
+            role="tab"
+            class="arsenal-tab"
+            :class="{ 'is-active': i === activeIndex }"
+            :aria-selected="i === activeIndex"
+            :aria-controls="`arsenal-panel-${d.id}`"
+            :tabindex="i === activeIndex ? 0 : -1"
+            @click="selectTab(i)"
+          >
+            <span class="telemetry-mono arsenal-tab__index">{{ pad(i + 1) }}</span>
+            <span class="arsenal-tab__title">{{ d.title }}</span>
+            <span class="telemetry-mono arsenal-tab__sub">{{ d.sub }}</span>
+          </button>
         </div>
 
-        <!-- Card 2: The Keep Spire -->
-        <div ref="card2Ref" class="triptych-card card--keep">
-          <div class="card-aspect-box">
-            <AssetSlot
-              asset-id="asset_card_keep_monolith"
-              filename="card-keep-monolith.jpg"
-              aspect-ratio="9 / 16"
-              alt="Spire Energy Beam"
-              loading="lazy"
+        <!-- Active Discipline Panel -->
+        <div class="arsenal-panel">
+          <Transition name="arsenal-swap" mode="out-in">
+            <div
+              :id="`arsenal-panel-${active.id}`"
+              :key="active.id"
+              role="tabpanel"
+              class="arsenal-panel__inner"
+              :aria-labelledby="`arsenal-tab-${active.id}`"
+              tabindex="0"
             >
-              <svg viewBox="0 0 260 440" fill="none" class="triptych-svg" aria-label="Spire Energy Beam">
-                <rect width="260" height="440" fill="#1C182B" />
-                <line x1="130" y1="0" x2="130" y2="440" stroke="#C0FB50" stroke-width="3" />
-                <circle cx="130" cy="180" r="60" fill="#8CA6FF" opacity="0.3" />
-              </svg>
-            </AssetSlot>
-          </div>
-          <div class="card-caption flex justify-between items-center">
-            <span class="label-mono">{{ storyData.chapters.world.cards[1].label }}</span>
-            <span class="telemetry-mono">{{ storyData.chapters.world.cards[1].sub }}</span>
-          </div>
-        </div>
+              <div class="arsenal-panel__emblem">
+                <AssetSlot
+                  :asset-id="`asset_arsenal_${active.id}`"
+                  :filename="`arsenal-${active.id}.jpg`"
+                  aspect-ratio="4 / 5"
+                  :alt="`${active.title} discipline emblem`"
+                  loading="lazy"
+                >
+                  <svg v-if="active.id === 'frontend'" viewBox="0 0 320 400" fill="none" class="triptych-svg" aria-hidden="true">
+                    <rect width="320" height="400" fill="#E8E2F5" />
+                    <circle cx="160" cy="200" r="100" stroke="#8CA6FF" stroke-width="2" stroke-dasharray="6 4" />
+                    <circle cx="160" cy="200" r="50" fill="#2E2442" />
+                    <circle cx="160" cy="200" r="8" fill="#C0FB50" />
+                  </svg>
+                  <svg v-else-if="active.id === 'motion'" viewBox="0 0 320 400" fill="none" class="triptych-svg" aria-hidden="true">
+                    <rect width="320" height="400" fill="#1C182B" />
+                    <line x1="160" y1="0" x2="160" y2="400" stroke="#C0FB50" stroke-width="3" />
+                    <circle cx="160" cy="170" r="70" fill="#8CA6FF" opacity="0.3" />
+                    <circle cx="160" cy="170" r="30" stroke="#8CA6FF" stroke-width="2" />
+                  </svg>
+                  <svg v-else viewBox="0 0 320 400" fill="none" class="triptych-svg" aria-hidden="true">
+                    <rect width="320" height="400" fill="#241E34" />
+                    <ellipse cx="120" cy="200" rx="35" ry="18" fill="#FFFFFF" />
+                    <circle cx="120" cy="200" r="14" fill="#8CA6FF" />
+                    <circle cx="120" cy="200" r="6" fill="#C0FB50" />
+                    <ellipse cx="200" cy="200" rx="35" ry="18" fill="#FFFFFF" />
+                    <circle cx="200" cy="200" r="14" fill="#8CA6FF" />
+                    <circle cx="200" cy="200" r="6" fill="#C0FB50" />
+                  </svg>
+                </AssetSlot>
+              </div>
 
-        <!-- Card 3: Faction Ocular -->
-        <div ref="card3Ref" class="triptych-card card--faction">
-          <div class="card-aspect-box">
-            <AssetSlot
-              asset-id="asset_card_faction_visor"
-              filename="card-faction-visor.jpg"
-              aspect-ratio="16 / 10"
-              alt="Cyber Eyes Visor"
-              loading="lazy"
-            >
-              <svg viewBox="0 0 360 220" fill="none" class="triptych-svg" aria-label="Cyber Eyes Visor">
-                <rect width="360" height="220" fill="#241E34" />
-                <!-- Anime Eye Letterbox Crop -->
-                <ellipse cx="140" cy="110" rx="35" ry="18" fill="#FFFFFF" />
-                <circle cx="140" cy="110" r="14" fill="#8CA6FF" />
-                <circle cx="140" cy="110" r="6" fill="#C0FB50" />
+              <div class="arsenal-panel__body">
+                <div class="arsenal-panel__meta flex justify-between items-center">
+                  <span class="label-mono">{{ active.label }}</span>
+                  <span class="telemetry-mono arsenal-panel__counter">{{ pad(activeIndex + 1) }} / {{ pad(disciplines.length) }}</span>
+                </div>
 
-                <ellipse cx="220" cy="110" rx="35" ry="18" fill="#FFFFFF" />
-                <circle cx="220" cy="110" r="14" fill="#8CA6FF" />
-                <circle cx="220" cy="110" r="6" fill="#C0FB50" />
-              </svg>
-            </AssetSlot>
-          </div>
-          <div class="card-caption flex justify-between items-center">
-            <span class="label-mono">{{ storyData.chapters.world.cards[2].label }}</span>
-            <span class="telemetry-mono">{{ storyData.chapters.world.cards[2].sub }}</span>
-          </div>
+                <h3 class="display-h2 arsenal-panel__title">{{ active.title }}</h3>
+                <p class="arsenal-panel__desc">{{ active.description }}</p>
+
+                <ul class="arsenal-skills" :aria-label="`${active.title} skills`">
+                  <li v-for="skill in active.skills" :key="skill" class="arsenal-skill font-mono">
+                    {{ skill }}
+                  </li>
+                </ul>
+
+                <div class="arsenal-panel__foot flex justify-between items-center">
+                  <span class="telemetry-mono arsenal-panel__tag">{{ active.tag }}</span>
+                  <span class="label-mono arsenal-panel__engaged">
+                    <span class="arsenal-panel__dot" aria-hidden="true" />
+                    {{ storyData.chapters.arsenal.engagedLabel }}
+                  </span>
+                </div>
+              </div>
+            </div>
+          </Transition>
         </div>
       </div>
     </div>
@@ -150,7 +194,7 @@ onUnmounted(() => {
 </template>
 
 <style scoped>
-.stage-keepers {
+.stage-arsenal {
   position: relative;
   min-height: 140vh;
   background-color: var(--color-bg-white);
@@ -163,7 +207,7 @@ onUnmounted(() => {
   transition: background-color var(--transition-theme);
 }
 
-.keepers-wordmark-wrapper {
+.arsenal-wordmark-wrapper {
   position: absolute;
   top: 55%;
   left: 50%;
@@ -174,7 +218,7 @@ onUnmounted(() => {
   z-index: 0;
 }
 
-.keepers-wordmark {
+.arsenal-wordmark {
   font-family: var(--font-display);
   font-size: clamp(10.0rem, 21vw, 32.0rem);
   font-weight: 700;
@@ -185,7 +229,7 @@ onUnmounted(() => {
   white-space: nowrap;
 }
 
-.keepers-inner {
+.arsenal-inner {
   position: relative;
   z-index: 2;
   width: 100%;
@@ -196,19 +240,19 @@ onUnmounted(() => {
   gap: 8rem;
 }
 
-.keepers-header {
+.arsenal-header {
   width: 100%;
   gap: 4rem;
 }
 
-.keepers-prompt {
+.arsenal-prompt {
   max-width: 44.0rem;
   font-size: 1.4rem;
   color: var(--theme-text-muted);
   line-height: 1.6;
 }
 
-.keepers-action-link {
+.arsenal-action-link {
   color: var(--theme-text);
   font-weight: 700;
   border-bottom: 1.5px solid var(--theme-text);
@@ -216,73 +260,255 @@ onUnmounted(() => {
   transition: opacity var(--transition-fast);
 }
 
-.keepers-action-link:hover {
+.arsenal-action-link:hover {
   opacity: 0.6;
 }
 
-/* Floating Triptych Cards */
-.keepers-triptych-grid {
+/* Tabbed Console */
+.arsenal-console {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 4.8rem;
-  align-items: center;
+  gap: 3.2rem;
+  align-items: start;
 }
 
 @media (min-width: 992px) {
-  .keepers-triptych-grid {
-    grid-template-columns: 1.1fr 0.9fr 1.2fr;
-    gap: 4.0rem;
+  .arsenal-console {
+    grid-template-columns: minmax(28.0rem, 0.8fr) 2fr;
+    gap: 4.8rem;
   }
 }
 
-.triptych-card {
+.arsenal-tablist {
   display: flex;
   flex-direction: column;
-  gap: 1.2rem;
+  border-top: 1px solid var(--theme-lines);
+}
+
+.arsenal-tab {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: 1.6rem;
+  row-gap: 0.4rem;
+  align-items: baseline;
+  width: 100%;
+  padding: 2.0rem 1.6rem;
+  border: none;
+  border-bottom: 1px solid var(--theme-lines);
+  background: transparent;
+  color: var(--theme-text-muted);
+  text-align: left;
+  cursor: pointer;
+  transition: color var(--transition-fast), background-color var(--transition-fast);
+}
+
+.arsenal-tab::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background-color: var(--color-accent-green);
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform var(--transition-normal);
+}
+
+.arsenal-tab:hover {
+  color: var(--theme-text);
+}
+
+.arsenal-tab.is-active {
+  color: var(--theme-text);
+  background-color: rgba(0, 0, 0, 0.03);
+}
+
+.arsenal-tab.is-active::before {
+  transform: scaleY(1);
+}
+
+.arsenal-tab:focus-visible {
+  outline: 2px solid var(--color-accent-blue);
+  outline-offset: -2px;
+}
+
+.arsenal-tab__index {
+  grid-row: 1 / span 2;
+  color: inherit;
+}
+
+.arsenal-tab__title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(2.4rem, 3vw, 3.6rem);
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+.arsenal-tab__sub {
+  color: var(--theme-text-muted);
+}
+
+.arsenal-panel {
   background-color: var(--color-bg-white);
   border-radius: var(--menu-radius);
   overflow: hidden;
   box-shadow: 0 16px 40px rgba(94, 75, 139, 0.14);
   border: 1px solid rgba(0, 0, 0, 0.08);
-  transition: transform var(--transition-normal);
 }
 
-.triptych-card:hover {
-  transform: translateY(-8px) scale(1.02);
+.arsenal-panel__inner {
+  display: grid;
+  grid-template-columns: 1fr;
 }
 
-.card-aspect-box {
-  width: 100%;
-  height: clamp(26.0rem, 30vw, 38.0rem);
+.arsenal-panel__inner:focus-visible {
+  outline: 2px solid var(--color-accent-blue);
+  outline-offset: -2px;
+}
+
+@media (min-width: 768px) {
+  .arsenal-panel__inner {
+    grid-template-columns: 0.85fr 1.15fr;
+  }
+}
+
+.arsenal-panel__emblem {
+  min-height: 28.0rem;
   overflow: hidden;
 }
 
 .triptych-svg {
+  display: block;
   width: 100%;
   height: 100%;
-  object-fit: cover;
 }
 
-.card-caption {
-  padding: 1.2rem 1.8rem;
-  background-color: #FFFFFF;
+.arsenal-panel__body {
+  display: flex;
+  flex-direction: column;
+  gap: 2.0rem;
+  padding: clamp(2.4rem, 3vw, 4.0rem);
+}
+
+.arsenal-panel__counter,
+.arsenal-panel__tag {
+  color: var(--theme-text-muted);
+}
+
+.arsenal-panel__title,
+.arsenal-panel__desc {
+  margin: 0;
+}
+
+.arsenal-panel__desc {
+  max-width: 52.0rem;
+}
+
+.arsenal-skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.arsenal-skill {
+  padding: 0.8rem 1.4rem;
+  border: 1px solid rgba(0, 0, 0, 0.14);
+  border-radius: 9999px;
+  font-size: 1.2rem;
+  letter-spacing: 0.02em;
+  color: #000000;
+}
+
+.arsenal-panel__foot {
+  margin-top: auto;
+  padding-top: 2.0rem;
+  border-top: 1px solid rgba(0, 0, 0, 0.08);
+  gap: 1.6rem;
+  flex-wrap: wrap;
+}
+
+.arsenal-panel__engaged {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.8rem;
+  color: #000000;
+}
+
+.arsenal-panel__dot {
+  width: 0.8rem;
+  height: 0.8rem;
+  border-radius: 50%;
+  background-color: var(--color-accent-green);
+  box-shadow: 0 0 0 0 rgba(192, 251, 80, 0.7);
+  animation: engaged-pulse 1.6s ease-out infinite;
+}
+
+@keyframes engaged-pulse {
+  to { box-shadow: 0 0 0 0.8rem rgba(192, 251, 80, 0); }
+}
+
+/* Panel swap */
+.arsenal-swap-enter-active,
+.arsenal-swap-leave-active {
+  transition: opacity 0.25s ease, transform 0.35s var(--ease-cinematic);
+}
+
+.arsenal-swap-enter-from {
+  opacity: 0;
+  transform: translateY(12px);
+}
+
+.arsenal-swap-leave-to {
+  opacity: 0;
+  transform: translateY(-8px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .arsenal-panel__dot {
+    animation: none;
+  }
+  .arsenal-swap-enter-active,
+  .arsenal-swap-leave-active {
+    transition: none;
+  }
 }
 
 @media (max-width: 768px) {
-  .stage-keepers {
+  .stage-arsenal {
     min-height: 100vh;
     padding-top: 10rem;
     padding-bottom: 6rem;
   }
-  .keepers-inner {
+  .arsenal-inner {
     gap: 4.8rem;
   }
-  .keepers-header {
+  .arsenal-header {
     flex-direction: column;
     gap: 2.0rem;
   }
-  .keepers-wordmark {
+  .arsenal-wordmark {
     font-size: clamp(6.0rem, 20vw, 16.0rem);
+  }
+  .arsenal-tablist {
+    flex-direction: row;
+    overflow-x: auto;
+  }
+  .arsenal-tab {
+    flex: 1 0 auto;
+    padding: 1.4rem 1.2rem;
+  }
+  .arsenal-tab__sub {
+    display: none;
+  }
+  .arsenal-panel__emblem {
+    min-height: 18.0rem;
+    max-height: 22.0rem;
   }
 }
 </style>

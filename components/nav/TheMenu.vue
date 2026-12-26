@@ -2,6 +2,8 @@
 // Fullscreen menu overlay with cyber blur effect, social links, and keyboard escape support
 import MenuNavItem from '~/components/nav/MenuNavItem.vue'
 import { useLenis } from '~/composables/useLenis'
+import navData from '~/data/navigation.json'
+import storyData from '~/data/story.json'
 
 const props = defineProps<{
   isOpen: boolean
@@ -13,13 +15,7 @@ const emit = defineEmits<{
 
 const { scrollTo } = useLenis()
 
-const menuItems = [
-  { index: '01', label: 'PROJECT // GENESIS', target: '#chapter-project' },
-  { index: '02', label: 'THE KEEP // TELEMETRY', target: '#chapter-keep' },
-  { index: '03', label: 'COLLECTIBLES // 10K', target: '#chapter-collectibles' },
-  { index: '04', label: 'FACTIONS // OVERLOOK', target: '#chapter-factions' },
-  { index: '05', label: 'THE WORLD // KEEPERS', target: '#chapter-world' }
-]
+const menuItems = navData.menu
 
 const handleSelect = (target: string) => {
   emit('close')
@@ -62,7 +58,7 @@ onUnmounted(() => {
       <div class="the-menu__container">
         <!-- Header status -->
         <div class="the-menu__header flex justify-between items-center">
-          <span class="label-mono text-accent">● SYSTEM_NAV // DIRECTORY</span>
+          <span class="label-mono text-accent">● THE DRIFT // DIRECTORY</span>
           <button
             type="button"
             class="label-mono the-menu__close-btn"
@@ -108,7 +104,7 @@ onUnmounted(() => {
               LINKEDIN ↗
             </a>
             <a
-              href="mailto:contact@cosmicbeast.dev"
+              :href="`mailto:${storyData.chapters.comms.email}`"
               class="label-mono the-menu__social-link text-accent"
             >
               EMAIL ↗
