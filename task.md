@@ -2,7 +2,7 @@
 
 Legend: `[ ]` not started · `[/]` in progress · `[x]` done · `[-]` blocked / needs owner input
 
-Order of work: D → A → B → C → E → F
+Plan: `implementationn.md` (v2). Order of work: D → G → H → I → J → E → F. Segments A and C are owner input; A's project content is needed before I.
 
 ## Segment D — Verification
 - [/] Preloader flow: sound on, mute button, scroll-to-enter, Esc
@@ -28,6 +28,33 @@ Order of work: D → A → B → C → E → F
 
 ## Segment C — Contact form delivery
 - [-] Decide: mailto (current) vs. direct send (form service / server route)
+
+## Segment G — Opening sequence (plan phases 1–2)
+- [ ] G1 `overflow-x: clip` on page wrappers + `usePinnedScene.ts`
+- [ ] G2 M2 docking hero card, Genesis → Origin
+- [ ] G3 First screen: name, plain role, "VIEW MISSIONS" button
+- [ ] G4 Preloader once per session
+- [ ] G5 M7 progress block behind the nav
+
+## Segment H — Signal and wipe (plan phase 3)
+- [ ] H1 M3 pinned sky with two statements
+- [ ] H2 Point-cloud terrain from `ParticleField.ts`, lazy-loaded (`HeroScene.vue` is currently unused)
+- [ ] H3 M6 pinned capsule wipe; move the marquee
+- [-] H4 Sunset sky + foreground mountain art
+
+## Segment I — Missions (plan phase 4)
+- [ ] I1 M4 fan-out deck with drag, arrows and buttons
+- [ ] I2 `/missions/[slug]` case-study pages + `data/missions/*.json`
+- [ ] I3 Card-to-page transition, Back restores position
+- [-] I4 2–4 real projects
+
+## Segment J — Archive to footer (plan phase 5)
+- [ ] J1 M1 `FolderPortal.vue` for Vault and Dossier
+- [ ] J2 "SHOW RECORD" button beside click & hold
+- [ ] J3 M5 Arsenal wordmark reveal
+- [ ] J4 M8 full-width footer wordmark
+- [ ] J5 `ScrambleText.vue` + hover sounds
+- [-] J6 Vault and dusk balcony art
 
 ## Segment E — Polish & docs
 - [ ] Update README.md + .agents/AGENTS.md to the new chapter map
