@@ -241,7 +241,7 @@ onUnmounted(() => {
   min-height: 100vh;
   background: radial-gradient(circle at 75% 30%, #1A1530 0%, #0B0A12 55%, #000000 100%);
   color: #FFFFFF;
-  padding: 14rem clamp(2rem, 5vw, 6rem) 10rem;
+  padding: 14rem var(--content-pad) 10rem;
   display: flex;
   align-items: center;
   overflow: hidden;

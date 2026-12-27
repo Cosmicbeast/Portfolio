@@ -128,7 +128,7 @@ onUnmounted(() => {
   min-height: 100vh;
   background-color: #000000;
   color: #FFFFFF;
-  padding: 12rem clamp(2rem, 5vw, 6rem) 4rem;
+  padding: 12rem var(--content-pad) 4rem;
   display: flex;
   flex-direction: column;
   justify-content: space-between;

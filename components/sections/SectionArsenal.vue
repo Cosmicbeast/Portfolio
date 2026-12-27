@@ -133,18 +133,17 @@ onUnmounted(() => {
               <div class="arsenal-panel__emblem">
                 <AssetSlot
                   :asset-id="`asset_arsenal_${active.id}`"
-                  :filename="`arsenal-${active.id}.jpg`"
                   aspect-ratio="4 / 5"
                   :alt="`${active.title} discipline emblem`"
                   loading="lazy"
                 >
-                  <svg v-if="active.id === 'frontend'" viewBox="0 0 320 400" fill="none" class="triptych-svg" aria-hidden="true">
+                  <svg v-if="active.id === 'interface'" viewBox="0 0 320 400" fill="none" class="triptych-svg" aria-hidden="true">
                     <rect width="320" height="400" fill="#E8E2F5" />
                     <circle cx="160" cy="200" r="100" stroke="#8CA6FF" stroke-width="2" stroke-dasharray="6 4" />
                     <circle cx="160" cy="200" r="50" fill="#2E2442" />
                     <circle cx="160" cy="200" r="8" fill="#C0FB50" />
                   </svg>
-                  <svg v-else-if="active.id === 'motion'" viewBox="0 0 320 400" fill="none" class="triptych-svg" aria-hidden="true">
+                  <svg v-else-if="active.id === 'systems'" viewBox="0 0 320 400" fill="none" class="triptych-svg" aria-hidden="true">
                     <rect width="320" height="400" fill="#1C182B" />
                     <line x1="160" y1="0" x2="160" y2="400" stroke="#C0FB50" stroke-width="3" />
                     <circle cx="160" cy="170" r="70" fill="#8CA6FF" opacity="0.3" />
@@ -198,7 +197,7 @@ onUnmounted(() => {
   position: relative;
   min-height: 140vh;
   background-color: var(--color-bg-white);
-  padding: 14rem clamp(2rem, 5vw, 6rem) 12rem;
+  padding: 14rem var(--content-pad) 12rem;
   display: flex;
   flex-direction: column;
   justify-content: center;

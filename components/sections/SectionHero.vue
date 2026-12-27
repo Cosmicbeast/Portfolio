@@ -2,13 +2,17 @@
 // SectionHero: Chapter 01 Genesis stage. The intro timeline waits for the preloader to hand over.
 import gsap from 'gsap'
 import FolderTabCard from '~/components/cards/FolderTabCard.vue'
+import { useCardDock } from '~/composables/useCardDock'
+import { useLenis } from '~/composables/useLenis'
 import { useParallax } from '~/composables/useParallax'
 import { useStoryState } from '~/composables/useStoryState'
 import storyData from '~/data/story.json'
 
 const heroStageRef = ref<HTMLElement | null>(null)
 const bgLayerRef = ref<HTMLElement | null>(null)
-const centerpieceRef = ref<HTMLElement | null>(null)
+const travellerRef = ref<HTMLElement | null>(null)
+const { scrollTo } = useLenis()
+const { initCardDock } = useCardDock()
 const { initSectionParallax } = useParallax()
 const { isEntered } = useStoryState()
 let ctx: gsap.Context | null = null
@@ -58,9 +62,9 @@ onMounted(() => {
       0.65
     )
 
-    // Layer 7: Headline split, far ridge rise, near ridge rise, scroll cue
+    // Layer 7: Identity, headline split, far ridge rise, near ridge rise, scroll cue
     tl.fromTo(
-      '.hero-headline__kicker, .hero-headline__tagline',
+      '.hero-identity > *',
       { opacity: 0, y: 16 },
       { opacity: 1, y: 0, stagger: 0.12, duration: 0.7 },
       0.5
@@ -96,6 +100,23 @@ onMounted(() => {
 
     // Layered Parallax System driven by parallax-config.json
     initSectionParallax('chapter-genesis', heroStageRef.value)
+
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+
+    // The card leaves the hero and lands in the Origin layout while the sky fades to white
+    const dock = document.querySelector<HTMLElement>('#origin-dock')
+    if (travellerRef.value && dock) initCardDock(travellerRef.value, dock)
+
+    gsap.fromTo('.hero-fade', { opacity: 0 }, {
+      opacity: 1,
+      ease: 'none',
+      scrollTrigger: { trigger: heroStageRef.value, start: '25% top', end: '85% top', scrub: true }
+    })
+    gsap.fromTo('.hero-identity', { opacity: 1 }, {
+      opacity: 0,
+      ease: 'none',
+      scrollTrigger: { trigger: heroStageRef.value, start: 'top top', end: '35% top', scrub: true }
+    })
   }, heroStageRef.value ?? undefined)
 
   // Play the intro once the visitor has entered through the preloader
@@ -117,6 +138,8 @@ onUnmounted(() => {
     class="stage-hero"
     aria-label="Chapter 01: Genesis"
   >
+    <!-- Scenery is clipped to the stage; the card is not, so it can travel to the next chapter -->
+    <div class="hero-scenery">
     <!-- Atmospheric Painted Lavender Sky & Distant Mountain Horizon -->
     <div
       ref="bgLayerRef"
@@ -149,22 +172,10 @@ onUnmounted(() => {
 
     <!-- Headline layer: sits behind the card, splits around it -->
     <div class="hero-headline">
-      <span class="hero-headline__kicker label-mono">{{ storyData.chapters.genesis.kicker }}</span>
-      <h1 class="hero-headline__title">
+      <p class="hero-headline__title">
         <span class="hero-headline__mask"><span class="hero-headline__line">{{ storyData.chapters.genesis.headlineTop }}</span></span>
         <span class="hero-headline__mask"><span class="hero-headline__line hero-headline__line--outline">{{ storyData.chapters.genesis.headlineBottom }}</span></span>
-      </h1>
-      <p class="hero-headline__tagline font-mono">{{ storyData.chapters.genesis.tagline }}</p>
-    </div>
-
-    <!-- Centered Hero Centerpiece Stage -->
-    <div ref="centerpieceRef" class="stage-hero__centerpiece">
-      <FolderTabCard
-        :badge="storyData.chapters.genesis.badge"
-        image="/images/hero-protagonist.jpg"
-        :alt="storyData.chapters.genesis.alt"
-        :interactive="true"
-      />
+      </p>
     </div>
 
     <!-- Depth layer: near ridge (foreground rocks) overlapping the card base -->
@@ -185,6 +196,35 @@ onUnmounted(() => {
       <span class="hero-scroll-cue__line" />
       {{ storyData.chapters.genesis.scrollCue }}
     </div>
+
+    <div class="hero-fade" aria-hidden="true" />
+    </div>
+
+    <!-- Centered Hero Centerpiece Stage -->
+    <div class="stage-hero__centerpiece">
+      <div ref="travellerRef" class="hero-traveller">
+      <FolderTabCard
+        :badge="storyData.chapters.genesis.badge"
+        image="/images/hero-protagonist.jpg"
+        :alt="storyData.chapters.genesis.alt"
+        :interactive="true"
+      />
+      </div>
+    </div>
+
+    <!-- Who this is and where the work is, readable without scrolling -->
+    <div class="hero-identity">
+      <div class="hero-identity__who">
+        <h1 class="hero-identity__name">{{ storyData.chapters.genesis.name }}</h1>
+        <p class="hero-identity__role label-mono">{{ storyData.chapters.genesis.role }}</p>
+      </div>
+      <div class="hero-identity__do">
+        <p class="hero-identity__tagline">{{ storyData.chapters.genesis.tagline }}</p>
+        <a href="#chapter-missions" class="hero-identity__cta label-mono" @click.prevent="scrollTo('#chapter-missions')">
+          {{ storyData.chapters.genesis.missionsCta }} <span aria-hidden="true">→</span>
+        </a>
+      </div>
+    </div>
   </section>
 </template>
 
@@ -199,9 +239,27 @@ onUnmounted(() => {
   align-items: center;
   justify-content: center;
   padding: calc(var(--menu-height) + 2rem) 2rem 4rem;
-  background-color: var(--color-bg-lavender);
+  background-color: var(--color-bg-white);
+  /* Above Origin, so the travelling card is drawn over it */
+  z-index: 2;
+}
+
+/* No z-index here: ridges, headline and card keep one shared stacking order */
+.hero-scenery {
+  position: absolute;
+  inset: 0;
   overflow: hidden;
+  background-color: var(--color-bg-lavender);
   user-select: none;
+}
+
+.hero-fade {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  background-color: var(--color-bg-white);
+  opacity: 0;
+  pointer-events: none;
 }
 
 /* Background Atmosphere System */
@@ -255,11 +313,74 @@ onUnmounted(() => {
 /* Centerpiece Container */
 .stage-hero__centerpiece {
   position: relative;
-  z-index: 5;
+  z-index: 7;
   display: flex;
   justify-content: center;
   align-items: center;
   width: 100%;
+  pointer-events: none;
+}
+
+.hero-traveller {
+  width: min(42.0rem, 54vh);
+  pointer-events: auto;
+}
+
+/* Identity */
+.hero-identity {
+  position: absolute;
+  left: calc(var(--menu-pad) + var(--menu-width) + 2rem);
+  right: calc(var(--menu-pad) + 4rem);
+  bottom: 17vh;
+  z-index: 7;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  pointer-events: none;
+}
+
+.hero-identity__who,
+.hero-identity__do {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+  width: calc(50% - min(21.0rem, 27vh) - 2rem);
+  max-width: 44.0rem;
+}
+
+.hero-identity__do {
+  align-items: flex-start;
+}
+
+.hero-identity__name {
+  font-size: clamp(2.4rem, 2.4vw, 3.6rem);
+  color: #2E2442;
+}
+
+.hero-identity__role {
+  color: #2E2442;
+  line-height: 1.5;
+}
+
+.hero-identity__tagline {
+  color: #2E2442;
+  font-size: 1.6rem;
+  line-height: 1.4;
+}
+
+.hero-identity__cta {
+  padding: 1.4rem 2.4rem;
+  color: #000000;
+  font-weight: 700;
+  background-color: var(--color-accent-green);
+  border-radius: 9999px;
+  pointer-events: auto;
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.hero-identity__cta:hover {
+  background-color: #000000;
+  color: #FFFFFF;
 }
 
 /* Depth ridges */
@@ -293,14 +414,9 @@ onUnmounted(() => {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 1.6rem;
-  padding-top: var(--menu-height);
+  padding-bottom: 14vh;
   text-align: center;
   pointer-events: none;
-}
-
-.hero-headline__kicker {
-  color: #2E2442;
 }
 
 .hero-headline__title {
@@ -308,6 +424,9 @@ onUnmounted(() => {
   flex-direction: column;
   align-items: center;
   margin: 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  text-transform: uppercase;
   font-size: clamp(6.4rem, 15vw, 24.0rem);
   line-height: 0.82;
   letter-spacing: -0.06em;
@@ -329,21 +448,12 @@ onUnmounted(() => {
   -webkit-text-stroke: 2px #2E2442;
 }
 
-.hero-headline__tagline {
-  margin: 0;
-  max-width: 36.0rem;
-  font-size: 1.2rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: rgba(46, 36, 66, 0.7);
-}
-
 /* Scroll cue */
 .hero-scroll-cue {
   position: absolute;
   left: 50%;
   bottom: 2.4rem;
-  z-index: 7;
+  z-index: 6;
   transform: translateX(-50%);
   display: flex;
   flex-direction: column;
@@ -393,7 +503,48 @@ onUnmounted(() => {
     font-size: clamp(5.2rem, 19vw, 9.6rem);
   }
 
-  .hero-headline__tagline {
+  .stage-hero {
+    justify-content: flex-start;
+    padding-top: calc(var(--menu-height) + 3.2rem + 31vw);
+  }
+
+  .hero-traveller {
+    width: min(66vw, 36vh);
+  }
+
+  /* Peaks on top, solid ground below so the identity text stays readable */
+  .hero-ridge--near {
+    box-sizing: content-box;
+    bottom: -6rem;
+    height: 12vh;
+    min-height: 0;
+    border-bottom: 21rem solid #2E2442;
+    /* Covers the hairline where the peaks meet the border */
+    background: linear-gradient(#2E2442, #2E2442) bottom / 100% 2px no-repeat;
+  }
+
+  .hero-identity {
+    left: 2.8rem;
+    right: 2.8rem;
+    bottom: 3.2rem;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.6rem;
+  }
+
+  .hero-identity__who,
+  .hero-identity__do {
+    width: 100%;
+    max-width: none;
+    gap: 0.8rem;
+  }
+
+  .hero-identity__name,
+  .hero-identity__role {
+    color: #FFFFFF;
+  }
+
+  .hero-identity__tagline {
     display: none;
   }
 

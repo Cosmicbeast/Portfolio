@@ -37,7 +37,7 @@ const { activeChapter, currentTheme } = useStoryState()
   min-height: 100vh;
   background-color: var(--theme-bg);
   color: var(--theme-text);
-  overflow-x: hidden;
+  overflow-x: clip;
   transition: var(--transition-theme);
 }
 

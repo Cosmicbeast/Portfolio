@@ -35,6 +35,24 @@ let finished = false
 
 const MIN_BOOT_SECONDS = 1.6
 const SAFETY_TIMEOUT_MS = 7000
+// Also read by the inline script in nuxt.config.ts, which hides this screen before first paint
+const SEEN_KEY = 'drift-entered'
+
+// Storage can be blocked by the browser; the boot screen then simply plays every time
+const hasEntered = () => {
+  try {
+    return sessionStorage.getItem(SEEN_KEY) === '1'
+  } catch {
+    return false
+  }
+}
+const rememberEntered = () => {
+  try {
+    sessionStorage.setItem(SEEN_KEY, '1')
+  } catch {
+    // Nothing to do: see hasEntered
+  }
+}
 
 const tweenTo = (value: number, duration: number, onComplete?: () => void) => {
   progressTween?.kill()
@@ -70,6 +88,7 @@ const lockScroll = (locked: boolean) => {
 const enter = (withSound: boolean) => {
   if (!isReady.value || isLeaving.value) return
   isLeaving.value = true
+  rememberEntered()
   if (withSound) enableAudio()
   removeIntentListeners()
 
@@ -113,6 +132,13 @@ watch(isReady, (ready) => {
 })
 
 onMounted(() => {
+  if (hasEntered()) {
+    isLeaving.value = true
+    isVisible.value = false
+    setEntered(true)
+    return
+  }
+
   lockScroll(true)
 
   // Ease toward 85% while real assets load, never claiming 100% early
@@ -200,6 +226,10 @@ onUnmounted(() => {
 </template>
 
 <style scoped>
+:global(html.drift-entered .the-preloader) {
+  display: none;
+}
+
 .the-preloader {
   position: fixed;
   inset: 0;

@@ -220,7 +220,7 @@ onUnmounted(() => {
   min-height: 140vh;
   background: linear-gradient(180deg, #BA7A69 0%, #A26258 50%, #764147 100%);
   color: #FFFFFF;
-  padding: 14rem clamp(2rem, 5vw, 6rem) 8rem;
+  padding: 14rem var(--content-pad) 8rem;
   display: flex;
   flex-direction: column;
   justify-content: space-between;

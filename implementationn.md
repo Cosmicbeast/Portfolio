@@ -60,8 +60,8 @@ The hero portrait shrinks from a near full-screen folder card and lands as a sma
 The scene holds. The first statement leaves, dark mountains rise from below, a craft crosses with a thin trajectory line, and a second statement arrives in the opposite corner.
 
 - **Use for:** Signal.
-  - Beat 1: "I BUILD SYSTEMS THAT KEEP THE SIGNAL ALIVE."
-  - Beat 2: the sub-headline, with the stats counting up.
+  - Beat 1: "I BUILD SYSTEMS THAT FIND THE SIGNAL IN THE NOISE."
+  - Beat 2: "FROM RAW INPUT TO A CLEAR ANSWER.", with the stats counting up.
 - **Build:** pin for about 150vh, with one scrubbed timeline. Rework the unused `ParticleField.ts` into a **point-cloud terrain** at lower right. This gives Three.js one clear job.
 
 ### M4 · Mission deck — *KPR 9.1–13.6 s*
@@ -69,7 +69,7 @@ One large card fills the screen, shrinks into the stack, then the stack fans out
 
 - **Use for:** Missions.
 - **Build:** a pinned fan-out, then drag, arrow keys and buttons to move between cards. The centre card opens its case study.
-- **Scale it honestly:** KPR has thousands of characters; this has a few projects. Use 3–5 large cards and never pad with "CLASSIFIED" duplicates.
+- **Scale it honestly:** KPR has thousands of characters; this has four missions (section 10). Use one large card each and never pad with "CLASSIFIED" duplicates.
 
 ### M5 · Wordmark reveal — *KPR 21.5–22.7 s*
 The previous scene lifts away to uncover a giant wordmark. Cards swing in on their vertical axis and settle over the letters.
@@ -104,7 +104,7 @@ Background colour alternates on purpose. KPR goes violet → white → sunset �
 | 2 | Signal | How they work, key numbers | Sunset | Pinned, ~150vh (**M3**) | **M6** capsules |
 | 3 | Missions | The projects | White → violet | Pinned, ~150vh (**M4**) | **M1** portal |
 | 4 | Archive Vault | Sets up the service record | Night blue | Pinned, ~80vh | **M1** portal |
-| 4b | Dossier | Experience and roles | Dusk pink | Free scroll, click and hold | **M5** lifts away |
+| 4b | Dossier | Experience, education, awards | Dusk pink | Free scroll, click and hold | **M5** lifts away |
 | 5 | Arsenal | Skills | White | Pinned, ~100vh | Hard cut to black |
 | 6 | Comms Node | How to make contact | Black | Free scroll | Continues |
 | 7 | Footer | Links, CV | Black | **M8** | End |
@@ -112,7 +112,7 @@ Background colour alternates on purpose. KPR goes violet → white → sunset �
 **Pin budget:** at most 600vh in total. On mobile, pin only Signal and Missions, for about half the distance.
 
 **Changes this makes to current content**
-- **First screen:** add "ANJISHNU" and a plain-language role beside "REBUILD THE SIGNAL", plus a "VIEW MISSIONS" button. The hero currently never says whose portfolio it is.
+- **First screen:** add "ANJISHNU SRIVASTAVA" and "FULL-STACK & MACHINE LEARNING DEVELOPER" beside "REBUILD THE SIGNAL", plus a "VIEW MISSIONS" button. The hero currently never says whose portfolio it is.
 - **Click and hold:** keep it as a bonus, with a visible "SHOW RECORD" button beside it.
 - **Preloader:** play it once per session, then skip it on return visits.
 
@@ -129,7 +129,7 @@ KPR backs its homepage with Journal, Media, Gallery and Protocol pages. The usef
 5. **Result:** a real number or outcome, or leave the section out
 6. **Next mission** link
 
-Opening a card grows it into the page header, and Back returns to the same card in the deck. Content lives in `data/missions/*.json`; no CMS. Only real projects get a page. The Drift itself is the first one.
+Opening a card grows it into the page header, and Back returns to the same card in the deck. Content lives in `data/missions/*.json`; no CMS. Only real projects get a page: SignaTech, CreditSight AI, Automated Invoice Processing and The Drift. Copy and notes are in section 10.
 
 ---
 
@@ -206,9 +206,118 @@ Finish and check each phase before starting the next. No new dependencies are ne
 
 | Needed | Blocks | Suggested default |
 |---|---|---|
-| 2–4 real projects: problem, role, stack, links, screenshots | Phase 4 | Launch with The Drift plus two others |
+| Project screenshots or clips, and what Anjishnu did on CreditSight AI | Phase 4 | Start with a SignaTech clip |
 | Where the artwork comes from | Final look of Phases 3 and 5 | Start with the four priority 1 pieces |
-| Experience entries, bio, real stat values | Phase 6 | Remove any stat that can't be backed up, including "99.9% uptime" |
-| CV, LinkedIn and X links, contact email | Phase 6 | Hide any link that isn't ready |
+| Approval of the copy in section 10 | Phase 2 onwards | Use as written |
+| Which contact email to show, and a CV without the phone number | Phase 6 | Hide the CV button until ready |
 | Contact form delivery | Phase 6 | Form service, with mailto as fallback |
-| Hosting | Phase 6 | Vercel |
+| Hosting | Phase 6 | Vercel; the URL on the GitHub repo currently returns 404 |
+
+---
+
+## 10. Content sheet (from the résumé)
+
+Source: `resume.pdf`, with project detail from the matching public GitHub repos. Items marked **confirm** are not settled by either source. Phone number and school results stay off the site.
+
+### The story
+All three projects do the same thing: take messy real-world input and turn it into something clear. Scanned invoices become records, scattered payment data becomes an explained score, hand signs become speech. That is what "rebuild the signal" means, so the theme now says something true about the work.
+
+This also moves the positioning. The current copy sells a motion and front-end developer; the résumé shows a **full-stack and machine learning developer**. The site itself proves the front-end side.
+
+### Genesis
+- **Name:** ANJISHNU SRIVASTAVA
+- **Role:** FULL-STACK & MACHINE LEARNING DEVELOPER
+- **Headline:** REBUILD THE SIGNAL (unchanged)
+- **Tagline:** I turn messy real-world input into software people can use.
+- **Buttons:** VIEW MISSIONS · DOWNLOAD CV
+
+### Origin
+> I'm Anjishnu, a computer science undergraduate at ABES Institute of Technology and a web developer at Floydschool. I build full-stack and AI applications: systems that read invoices, explain credit risk and translate sign language.
+
+### Signal
+- **Statement 1:** I BUILD SYSTEMS THAT FIND THE SIGNAL IN THE NOISE.
+- **Statement 2:** FROM RAW INPUT TO A CLEAR ANSWER.
+- **Stats** (replace all four placeholders; "99.9% uptime" goes):
+
+| Value | Label | Basis |
+|---|---|---|
+| 3 | AI SYSTEMS BUILT | The three projects below |
+| 3 | ROLES HELD | Floydschool, CodeAlpha, Perservex |
+| 3 | COMPETITION PLACINGS | Achievements below |
+| 20 | SIGNS IN THE ISL VOCABULARY | `demo-signatech` README |
+
+### Missions
+Deck order puts the strongest story first.
+
+| # | Mission | Stack | Card summary | Code |
+|---|---|---|---|---|
+| 01 | **SignaTech** | Python, MediaPipe, ONNX / TensorFlow Lite, NLP, WebSockets | Translates Indian Sign Language from a webcam into sentences and speech, in real time. | `Cosmicbeast/signatech` |
+| 02 | **CreditSight AI** | Next.js, FastAPI, LangGraph, XGBoost, SHAP | Scores credit risk for people without a credit history, and shows the reasons behind each score. | `Cosmicbeast/cred-ai` |
+| 03 | **Automated Invoice Processing** | Python, OpenCV, Tesseract OCR, Pandas | Turns invoice images into checked, structured records ready to export. | `Cosmicbeast/Automated-Invoice-Processing` |
+| 04 | **The Drift** | Nuxt 3, GSAP, Three.js | This site. | `Cosmicbeast/Portfolio` |
+
+**Case-study notes**
+
+*SignaTech*
+- **Problem:** people who sign and people who don't have no shared live channel.
+- **Built:** hand tracking → gesture classification → smoothing → sentence building → NLP clean-up → speech.
+- **Contribution:** team project. The README credits Anjishnu with backend, NLP, speech and integration; say so on the page.
+- **Decision to write up:** smoothing predictions over time so the output doesn't flicker between words.
+- **Visual:** a short clip of a sign becoming a sentence. The best demo on the site.
+
+*CreditSight AI*
+- **Problem:** lenders can't assess people with no formal credit history.
+- **Built:** an XGBoost risk model, four parallel LangGraph agents (UPI, income, rental, behaviour), SHAP explanations, and a dashboard with score gauges, borrower history and lender recommendations.
+- **Contribution:** built by Team CredNova for INOUT Hacks 2026. **Confirm** Anjishnu's part.
+- **Must state:** it is a prototype trained on synthetic data. Do not present the README's market or impact figures as results.
+- **Visual:** the score gauge beside its SHAP reasons.
+
+*Automated Invoice Processing*
+- **Problem:** manual invoice entry is slow and error-prone.
+- **Built:** image clean-up → OCR → parsing → checks on arithmetic, dates and missing fields → CSV export.
+- **Context:** matches the Perservex internship work. **Confirm** they are the same project, and that it can be shown.
+- **Visual:** a before-and-after of a scanned invoice and its extracted record.
+
+No project has a measured result yet. Leave the Result block out until there is one, such as accuracy on a test set.
+
+### Archive: service record
+
+| Status | Period | Role | Organisation | Note |
+|---|---|---|---|---|
+| Active | SEPT 2026 — NOW | Web Developer | Floydschool | Building and maintaining web application features with the development team. |
+| Completed | JUN — JUL 2026 | Python Programming Intern | CodeAlpha | Built an OCR and CNN project that recognises text and characters in images. |
+| Completed | APR — JUN 2026 | Machine Learning Intern | Perservex | Built an invoice pipeline with OpenCV, Tesseract OCR and Pandas. |
+| Active | 2024 — 2028 | B.Tech, Computer Science and Engineering | ABES Institute of Technology | |
+
+Drop the "OPEN SLOT / YOUR TEAM?" row, or move that line to Comms Node.
+
+**New block, "Commendations"**, below the record:
+- **Winner, Sensor Technology** — SciTech Fare 1.0, for a smart garbage segregation system
+- **2nd place** — Code-e-Baazigar, timed data structures and algorithms contest
+- **2nd runner-up, Bug-sense** — Hack-A-Thon-2k26, IMS Ghaziabad, for finding website errors and security vulnerabilities
+
+### Arsenal
+Still three cards, so M5 works unchanged. The disciplines change to match the résumé.
+
+| Card | Skills |
+|---|---|
+| **INTELLIGENCE** | Python, XGBoost, SHAP, LangGraph, OpenCV, Tesseract OCR, TensorFlow Lite, ONNX, NLP |
+| **INTERFACE** | JavaScript, React, Next.js, HTML / CSS, Bootstrap, Flutter, UI/UX |
+| **SYSTEMS** | FastAPI, WebSockets, Java, C, Data structures and algorithms, OOP, Git |
+
+Vue, Nuxt, GSAP and Three.js appear on The Drift's mission card, where the site is the evidence. Remove Node.js, Data modelling and CI / Deploys unless confirmed. Leave out soft skills; the work should show them.
+
+### Comms and footer
+- **LinkedIn:** `https://linkedin.com/in/Anjishnu-srivastava`
+- **GitHub:** `https://github.com/cosmicbeast`
+- **X:** not on the résumé, so remove it unless there is an account.
+- **Email:** the site says `contact@cosmicbeast.dev`; the résumé uses a Gmail address. **Confirm** which one receives mail.
+- **CV button:** link a web copy without the phone number.
+
+### Fix before linking to the work
+- `Automated-Invoice-Processing`: the README still opens with "Here is your README.md file…" and has "Your Name" as author.
+- `cred-ai`: the README describes an API and dashboard that are not in the repo. Add them or link to where they live.
+- **Name:** the résumé says "Cred Sight AI", the README "CreditSight AI". Use one everywhere.
+- **SignaTech tools:** the résumé lists YOLO; the README describes MediaPipe. Match them.
+- **Résumé summary:** it mentions document classification, but no listed project covers it.
+- **SciTech Fare:** check whether the event name is spelled "Fair".

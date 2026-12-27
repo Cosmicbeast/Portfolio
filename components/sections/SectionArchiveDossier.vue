@@ -8,8 +8,9 @@ import storyData from '~/data/story.json'
 
 const sectionRef = ref<HTMLElement | null>(null)
 const entries = storyData.chapters.archive.entries as Array<
-  (typeof storyData.chapters.archive.entries)[number] & { status: 'completed' | 'active' | 'upcoming' }
+  (typeof storyData.chapters.archive.entries)[number] & { status: 'completed' | 'active' }
 >
+const { commendations, commendationsTitle } = storyData.chapters.archive
 const statusLabels = storyData.chapters.archive.statusLabels
 const holdProgress = ref(0)
 const isHolding = ref(false)
@@ -42,6 +43,20 @@ const cancelHold = () => {
   if (holdTimer) clearInterval(holdTimer)
   holdProgress.value = 0
 }
+
+// Plain-click alternative to the hold, so the record is never locked behind a gesture
+const showRecord = () => {
+  if (holdTimer) clearInterval(holdTimer)
+  isHolding.value = false
+  holdProgress.value = 100
+  holdUnlocked.value = true
+}
+
+// The record changes the page height, so later scroll positions must be measured again
+watch(holdUnlocked, async () => {
+  await nextTick()
+  ScrollTrigger.refresh()
+})
 
 onMounted(() => {
   if (!import.meta.client || !sectionRef.value) return
@@ -174,9 +189,19 @@ onUnmounted(() => {
         </div>
       </div>
 
+      <button
+        v-if="!holdUnlocked"
+        type="button"
+        class="label-mono dossier-show"
+        @click="showRecord"
+      >
+        {{ storyData.chapters.archive.showLabel }}
+      </button>
+
       <!-- Decrypted Service Record (revealed after a successful hold) -->
       <Transition name="dossier-reveal">
-        <ol v-if="holdUnlocked" class="dossier-record" aria-label="Service record">
+        <div v-if="holdUnlocked" class="dossier-file">
+        <ol class="dossier-record" aria-label="Service record">
           <li
             v-for="(entry, i) in entries"
             :key="`${entry.period}-${i}`"
@@ -193,10 +218,20 @@ onUnmounted(() => {
             </div>
             <div class="dossier-entry__body">
               <span class="label-mono dossier-entry__role">{{ entry.role }} // {{ entry.org }}</span>
-              <p class="dossier-entry__note">{{ entry.note }}</p>
+              <p v-if="entry.note" class="dossier-entry__note">{{ entry.note }}</p>
             </div>
           </li>
         </ol>
+
+        <h3 class="label-mono dossier-commendations__title">{{ commendationsTitle }}</h3>
+        <ul class="dossier-commendations">
+          <li v-for="item in commendations" :key="item.event" class="dossier-commendation">
+            <span class="label-mono dossier-entry__role">{{ item.place }}</span>
+            <span class="telemetry-mono dossier-commendation__event">{{ item.event }}</span>
+            <p class="dossier-entry__note">{{ item.note }}</p>
+          </li>
+        </ul>
+        </div>
       </Transition>
     </div>
   </section>
@@ -208,7 +243,7 @@ onUnmounted(() => {
   min-height: 120vh;
   background: linear-gradient(180deg, #EAA899 0%, #C87B75 50%, #683642 100%);
   color: #FFFFFF;
-  padding: 14rem clamp(2rem, 5vw, 6rem) 10rem;
+  padding: 14rem var(--content-pad) 10rem;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -331,6 +366,57 @@ onUnmounted(() => {
   padding: 0 0.8rem;
 }
 
+/* Plain-click alternative to the hold */
+.dossier-show {
+  padding: 1.2rem 2.4rem;
+  color: #FFFFFF;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  border-radius: 9999px;
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.dossier-show:hover {
+  background-color: #FFFFFF;
+  color: #000000;
+}
+
+.dossier-file {
+  width: 100%;
+  max-width: 80.0rem;
+}
+
+.dossier-commendations__title {
+  margin: 4.8rem 0 1.6rem;
+  color: #FFFFFF;
+  line-height: 1.4;
+}
+
+.dossier-commendations {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.6rem;
+}
+
+@media (min-width: 768px) {
+  .dossier-commendations {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.dossier-commendation {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  padding: 2.0rem;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: var(--menu-radius);
+}
+
+.dossier-commendation__event {
+  color: var(--color-accent-green);
+  line-height: 1.5;
+}
+
 /* Decrypted Service Record */
 .dossier-record {
   width: 100%;
@@ -401,24 +487,6 @@ onUnmounted(() => {
   border-color: rgba(255, 255, 255, 0.35);
 }
 
-.dossier-status--upcoming {
-  color: #FFFFFF;
-  border: 1px dashed rgba(255, 255, 255, 0.6);
-}
-
-.dossier-status--upcoming .dossier-status__dot {
-  background-color: transparent;
-  border: 1px solid currentColor;
-}
-
-.dossier-entry.is-completed .dossier-entry__note {
-  color: rgba(255, 255, 255, 0.55);
-}
-
-.dossier-entry.is-upcoming .dossier-entry__role {
-  color: rgba(255, 255, 255, 0.8);
-}
-
 @keyframes status-pulse {
   50% { opacity: 0.3; }
 }
@@ -430,7 +498,7 @@ onUnmounted(() => {
 
 .dossier-entry__note {
   margin: 0.6rem 0 0;
-  color: rgba(255, 255, 255, 0.7);
+  color: rgba(255, 255, 255, 0.85);
   line-height: 1.5;
 }
 

@@ -178,7 +178,7 @@ onUnmounted(() => {
   position: relative;
   min-height: 120vh;
   background-color: #DDD8F5;
-  padding: 14rem clamp(2rem, 5vw, 6rem) 10rem;
+  padding: 14rem var(--content-pad) 10rem;
   overflow: hidden;
   user-select: none;
   transition: background-color var(--transition-theme);

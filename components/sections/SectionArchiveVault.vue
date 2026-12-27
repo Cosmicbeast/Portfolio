@@ -61,7 +61,6 @@ onUnmounted(() => {
       <div ref="maskRef" class="vault-mask-window">
         <AssetSlot
           asset-id="asset_relay_vault"
-          filename="vault-ring-metropolis.jpg"
           aspect-ratio="16 / 9"
           alt="The Relay Vault: a ring-shaped data archive"
           loading="lazy"
@@ -109,7 +108,7 @@ onUnmounted(() => {
   position: relative;
   min-height: 100vh;
   background-color: #E5DDF0;
-  padding: 12rem clamp(2rem, 5vw, 6rem);
+  padding: 12rem var(--content-pad);
   display: flex;
   align-items: center;
   justify-content: center;

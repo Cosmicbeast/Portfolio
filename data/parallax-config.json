@@ -58,18 +58,6 @@
             "ease": "none"
           },
           {
-            "id": "hero-centerpiece",
-            "target": ".stage-hero__centerpiece",
-            "type": "foreground-artwork",
-            "speed": 0.14,
-            "to": {
-              "y": 45,
-              "scale": 0.92,
-              "opacity": 0.35
-            },
-            "ease": "power2.inOut"
-          },
-          {
             "id": "hero-near-ridge",
             "target": ".hero-ridge--near",
             "type": "foreground-rocks",
@@ -98,32 +86,6 @@
             },
             "to": {
               "y": -16
-            },
-            "ease": "none"
-          },
-          {
-            "id": "intro-center-card",
-            "target": ".intro-col--center",
-            "type": "midground-card",
-            "speed": 0.06,
-            "from": {
-              "y": 24
-            },
-            "to": {
-              "y": -24
-            },
-            "ease": "none"
-          },
-          {
-            "id": "intro-spire-guardian",
-            "target": ".signalwright-card",
-            "type": "foreground-tall-artwork",
-            "speed": 0.16,
-            "from": {
-              "y": 48
-            },
-            "to": {
-              "y": -48
             },
             "ease": "none"
           }
