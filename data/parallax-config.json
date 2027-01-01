@@ -194,23 +194,83 @@
       {
         "sectionId": "chapter-archive",
         "trigger": "#chapter-archive",
-        "start": "top 70%",
-        "end": "center center",
-        "scrub": 0.8,
+        "start": "top 85%",
+        "end": "bottom 15%",
+        "scrub": 0.9,
         "layers": [
+          {
+            "id": "vault-watermark",
+            "target": ".vault-watermark",
+            "type": "watermark-typography",
+            "speed": 0.05,
+            "from": {
+              "y": 40,
+              "scale": 0.95
+            },
+            "to": {
+              "y": -40,
+              "scale": 1.04
+            },
+            "ease": "none"
+          },
           {
             "id": "vault-mask-window",
             "target": ".vault-mask-window",
             "type": "mask-window",
             "speed": 0.1,
             "from": {
-              "scale": 0.86,
-              "borderRadius": "3.6rem"
+              "scale": 0.92,
+              "y": 32
             },
             "to": {
               "scale": 1.0,
-              "borderRadius": "2.0rem"
+              "y": 0
             },
+            "start": "top 85%",
+            "end": "center center",
+            "scrub": 0.8,
+            "ease": "power2.out"
+          },
+          {
+            "id": "vault-media-inner",
+            "target": ".vault-media-inner",
+            "type": "background",
+            "speed": 0.08,
+            "from": {
+              "scale": 1.12
+            },
+            "to": {
+              "scale": 1.0
+            },
+            "ease": "none"
+          },
+          {
+            "id": "vault-hud-ring",
+            "target": ".vault-hud-ring",
+            "type": "overlay-reticle",
+            "speed": 0.06,
+            "from": {
+              "rotation": -18
+            },
+            "to": {
+              "rotation": 22
+            },
+            "ease": "none"
+          },
+          {
+            "id": "vault-tint",
+            "target": ".vault-tint",
+            "type": "atmosphere",
+            "speed": 0.1,
+            "from": {
+              "opacity": 0.44
+            },
+            "to": {
+              "opacity": 0.08
+            },
+            "start": "top 80%",
+            "end": "center center",
+            "scrub": 0.8,
             "ease": "power2.out"
           }
         ]
@@ -223,15 +283,45 @@
         "scrub": 1.0,
         "layers": [
           {
+            "id": "overlook-bg-image",
+            "target": ".overlook-bg-image",
+            "type": "background",
+            "speed": 0.04,
+            "from": {
+              "yPercent": -6,
+              "scale": 1.08
+            },
+            "to": {
+              "yPercent": 6,
+              "scale": 1.02
+            },
+            "ease": "none"
+          },
+          {
+            "id": "dossier-watermark",
+            "target": ".dossier-watermark",
+            "type": "watermark-typography",
+            "speed": 0.05,
+            "from": {
+              "y": 36
+            },
+            "to": {
+              "y": -36
+            },
+            "ease": "none"
+          },
+          {
             "id": "overlook-character-bg",
             "target": ".overlook-character-bg",
             "type": "midground-character",
             "speed": 0.08,
             "from": {
-              "y": 24
+              "y": 30,
+              "rotateZ": -2.5
             },
             "to": {
-              "y": -24
+              "y": -26,
+              "rotateZ": -1.5
             },
             "ease": "none"
           },
@@ -241,10 +331,12 @@
             "type": "foreground-character",
             "speed": 0.15,
             "from": {
-              "y": 45
+              "y": 54,
+              "rotateZ": 2.5
             },
             "to": {
-              "y": -40
+              "y": -42,
+              "rotateZ": 1.5
             },
             "ease": "none"
           }

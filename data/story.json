@@ -124,11 +124,27 @@
       "id": "archive",
       "vaultBadge": "• 004 // THE ARCHIVE",
       "vaultTitle": "THE RELAY VAULT",
+      "vaultWatermark": "ARCHIVE",
       "vaultCaption": "• SECTOR 07 // SERVICE RECORD",
+      "vaultCoords": "ARC 07 // 28.61° N · 77.20° E",
+      "vaultScrollCue": "SCROLL TO DECRYPT",
+      "vaultMeta": [
+        { "label": "SECTOR", "value": "07 // RELAY" },
+        { "label": "RECORDS", "value": "04 ENTRIES" },
+        { "label": "AWARDS", "value": "03 PLACED" },
+        { "label": "ACCESS", "value": "ENCRYPTED" }
+      ],
       "dossierIndex": "• 004 • DOSSIER",
+      "dossierWatermark": "DOSSIER",
       "dossierTagline": "Every mission leaves a record. Decrypt mine.",
+      "dossierHeaderLabel": "// DECRYPTED SERVICE RECORD",
+      "dossierClearance": "ACCESS GRANTED",
+      "dossierLockedLabel": "ENCRYPTED",
+      "sentinelLabel": "RELAY SENTINEL",
+      "courierLabel": "ARCHIVE COURIER",
       "prompt": "CLICK & HOLD",
-      "unlockedLabel": "DOSSIER DECRYPTED",
+      "decryptingLabel": "DECRYPTING",
+      "unlockedLabel": "DECRYPTED",
       "entries": [
         {
           "status": "active",

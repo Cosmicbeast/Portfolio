@@ -3,11 +3,11 @@
   "version": "1.0.0",
   "generatedAt": "2026-09-12T02:00:00Z",
   "summary": {
-    "totalAssets": 15,
-    "available": 2,
-    "missing": 13,
+    "totalAssets": 18,
+    "available": 6,
+    "missing": 12,
     "preloadCount": 2,
-    "lazyCount": 13
+    "lazyCount": 16
   },
   "assets": [
     {
@@ -166,45 +166,59 @@
     },
     {
       "assetId": "asset_citadel_ring_metropolis",
-      "filename": "citadel-ring-metropolis.jpg",
+      "filename": "relay-vault.jpg",
       "type": "image/jpeg",
-      "section": "Chapter 06A: Citadel Metropolis",
-      "dimensions": "1920x1080",
+      "section": "Chapter 04A: The Relay Vault",
+      "dimensions": "1344x756",
       "aspectRatio": "16:9",
-      "intendedCrop": "Epic wide panoramic view of dual-tower floating ring citadel with central energy beam",
+      "intendedCrop": "Epic wide panoramic view of dual-tower floating ring citadel with central lime energy beam",
       "desktopPosition": "Inside folder-tab window mask expanding on scroll",
-      "mobilePosition": "Inside folder-tab window mask scaled 90vw",
+      "mobilePosition": "Inside folder-tab window mask scaled to container width",
       "loadingPriority": "lazy",
-      "status": "missing_slot",
-      "requiredArtworkDescription": "Breathtaking wide view of the floating ring citadel megacity, colossal circular ring structure suspended in clouds, vertical beam of energy reaching into the stratosphere, with flying hovercrafts."
+      "status": "available",
+      "requiredArtworkDescription": "Night-time floating ring citadel megacity suspended in deep indigo-violet clouds, vertical lime-green energy conduit beam piercing the center, glowing periwinkle orbital rings, dark archive towers flanking the horizon."
+    },
+    {
+      "assetId": "asset_bg_balcony_sunset",
+      "filename": "archive-overlook-bg.jpg",
+      "type": "image/jpeg",
+      "section": "Chapter 04B: Archive Dossier",
+      "dimensions": "1344x756",
+      "aspectRatio": "16:9",
+      "intendedCrop": "Full-bleed dusk skyline vista with open middle sky framing the portrait cards and decrypt reticle",
+      "desktopPosition": "Full-bleed atmospheric backdrop with subtle scroll parallax",
+      "mobilePosition": "Cover background clipped behind portrait cards and reticle",
+      "loadingPriority": "lazy",
+      "status": "available",
+      "requiredArtworkDescription": "Wide painterly anime dusk rooftop overlook vista transitioning from indigo-violet zenith through magenta-plum and coral-rose to warm rose-peach horizon, hazy skyline, thin glowing relay spire, dark balcony parapets."
     },
     {
       "assetId": "asset_faction_pink_leader",
-      "filename": "faction-pink-leader.jpg",
+      "filename": "archive-courier.jpg",
       "type": "image/jpeg",
-      "section": "Chapter 06B: Balcony Overlook",
-      "dimensions": "800x1100",
+      "section": "Chapter 04B: Archive Dossier",
+      "dimensions": "864x1152",
       "aspectRatio": "3:4",
-      "intendedCrop": "Foreground charismatic faction leader with pink spiky hair and glowing collar",
-      "desktopPosition": "Foreground right with depth parallax",
-      "mobilePosition": "Foreground centered",
+      "intendedCrop": "Foreground Archive Courier with spiky dusty-pink hair and glowing lime collar",
+      "desktopPosition": "Right foreground chamfered portrait card with depth parallax",
+      "mobilePosition": "Right side behind decrypt reticle",
       "loadingPriority": "lazy",
-      "status": "missing_slot",
-      "requiredArtworkDescription": "Charismatic anime faction leader with pink spiky hair, confident smirk, techwear vest, and glowing green cybernetic collar."
+      "status": "available",
+      "requiredArtworkDescription": "Cel-shaded cyberpunk anime portrait of the Archive Courier with spiky dusty-pink to magenta hair, dark obsidian techwear jacket, strapped harness, and glowing neon lime-green collar bar against dusk-violet city bokeh."
     },
     {
       "assetId": "asset_faction_silver_warrior",
-      "filename": "faction-silver-warrior.jpg",
+      "filename": "archive-sentinel.jpg",
       "type": "image/jpeg",
-      "section": "Chapter 06B: Balcony Overlook",
-      "dimensions": "600x900",
+      "section": "Chapter 04B: Archive Dossier",
+      "dimensions": "832x1248",
       "aspectRatio": "2:3",
-      "intendedCrop": "Midground warrior with silver hair and massive high-tech staff",
-      "desktopPosition": "Midground left on elevated balcony",
-      "mobilePosition": "Top-left behind leader",
+      "intendedCrop": "Midground Relay Sentinel with silver hair and luminous energy conduit staff",
+      "desktopPosition": "Left midground chamfered portrait card with depth parallax",
+      "mobilePosition": "Left side behind decrypt reticle",
       "loadingPriority": "lazy",
-      "status": "missing_slot",
-      "requiredArtworkDescription": "Stoic silver-haired cyber warrior holding an imposing energy conduit staff, positioned on an elevated balcony overlooking the sunset."
+      "status": "available",
+      "requiredArtworkDescription": "Cel-shaded cyberpunk anime portrait of the Relay Sentinel with silver-white hair, high-collar dark charcoal-violet armored coat with cyan seams, holding a glowing cyan and lime-green energy conduit staff against dusk-indigo bokeh."
     },
     {
       "assetId": "asset_card_world_aerial",
