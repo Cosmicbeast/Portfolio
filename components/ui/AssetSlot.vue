@@ -24,6 +24,7 @@ const props = withDefaults(
 
 const imageLoaded = ref(false)
 const imageFailed = ref(false)
+const imgRef = ref<HTMLImageElement | null>(null)
 
 const handleLoad = () => {
   imageLoaded.value = true
@@ -32,6 +33,14 @@ const handleLoad = () => {
 const handleError = () => {
   imageFailed.value = true
 }
+
+// A server-rendered image can fail before hydration, so its error event is never heard
+onMounted(() => {
+  const img = imgRef.value
+  if (!img?.complete) return
+  if (img.naturalWidth === 0) handleError()
+  else handleLoad()
+})
 
 const resolvedSrc = computed(() => {
   if (!props.filename) return ''
@@ -48,6 +57,7 @@ const resolvedSrc = computed(() => {
     <!-- Actual Image if Available and Not Errored -->
     <img
       v-if="resolvedSrc && !imageFailed"
+      ref="imgRef"
       :src="resolvedSrc"
       :alt="alt"
       :loading="loading"

@@ -1,0 +1,176 @@
+{
+  "categories": [
+    {
+      "id": "benchmark",
+      "label": "Primary Benchmark",
+      "description": "The core choreography, folder-tab silhouette, and pacing model for The Drift."
+    },
+    {
+      "id": "editorial",
+      "label": "HUD & Editorial Inspiration",
+      "description": "Curated dark/light editorial portfolios, kinetic grids, and brutalist typography galleries."
+    },
+    {
+      "id": "motion",
+      "label": "Motion & Scroll Choreography",
+      "description": "Pinning, scrubbing, smooth scroll mechanics, and tactile easing references."
+    },
+    {
+      "id": "webgl",
+      "label": "WebGL / Three.js & Shaders",
+      "description": "Point-cloud terrain, atmospheric shaders, and performant post-processing techniques."
+    },
+    {
+      "id": "type-color",
+      "label": "Typography & Color Systems",
+      "description": "Type scale builders, contrast validators, and palette rhythm testers."
+    },
+    {
+      "id": "assets",
+      "label": "Art & Asset Optimization",
+      "description": "Convert heavy JPGs to AVIF/WebP and trim vector contours before shipping."
+    }
+  ],
+  "links": [
+    {
+      "title": "KPRverse.com",
+      "url": "https://kprverse.com/",
+      "category": "benchmark",
+      "whyUseIt": "Primary reference for the folder-tab portal, docking hero card, capsule wipe, and pinned chapter pacing.",
+      "borrow": "Color rhythm (lavender → white → sunset → night → dusk → black), HUD border frame, and mono labels vs. mega display type."
+    },
+    {
+      "title": "KPRverse — About",
+      "url": "https://kprverse.com/about",
+      "category": "benchmark",
+      "whyUseIt": "Cleaner reference for how long-form editorial copy and dossier layouts breathe inside the persistent HUD frame.",
+      "borrow": "Grid spacing, section margins, and how minimal imagery still reads as high-craft when paired with strong hierarchy."
+    },
+    {
+      "title": "Godly.website",
+      "url": "https://godly.website/",
+      "category": "editorial",
+      "whyUseIt": "Tightly curated feed of high-motion developer portfolios and experimental launches.",
+      "borrow": "First-screen framing, creative card transitions, and how real project screenshots get presented inside custom frames."
+    },
+    {
+      "title": "Awwwards — Sites of the Day",
+      "url": "https://www.awwwards.com/websites/",
+      "category": "editorial",
+      "whyUseIt": "Benchmark for micro-interaction polish, preloader restraint, and narrative pacing.",
+      "borrow": "Case-study page structures, navigation ergonomics, and scroll-progress feedback patterns."
+    },
+    {
+      "title": "SiteInspire",
+      "url": "https://www.siteinspire.com/",
+      "category": "editorial",
+      "whyUseIt": "Strong library of restrained editorial grids and typographic contrast.",
+      "borrow": "Negative space ratios so chapters don't feel cramped or noisy."
+    },
+    {
+      "title": "Hoverstat.es",
+      "url": "https://www.hoverstat.es/",
+      "category": "editorial",
+      "whyUseIt": "Focuses on interactive brutalist and alternative web experiments.",
+      "borrow": "Unconventional hover states, telemetry-style labeling, and tactile micro-interactions."
+    },
+    {
+      "title": "GSAP ScrollTrigger Showcase",
+      "url": "https://gsap.com/showcase/",
+      "category": "motion",
+      "whyUseIt": "Real production examples of pinned stages, Flip card docking, and scrubbed timelines.",
+      "borrow": "Pin durations, scrub smoothing values (0.5–1.2), and responsive `gsap.matchMedia()` patterns."
+    },
+    {
+      "title": "GSAP Docs — Flip & ScrollTrigger",
+      "url": "https://gsap.com/docs/v3/Plugins/Flip/",
+      "category": "motion",
+      "whyUseIt": "Official reference for the M2 hero-to-origin docking card move.",
+      "borrow": "Clean state capture/restore across DOM containers and resize handling."
+    },
+    {
+      "title": "Lenis Smooth Scroll",
+      "url": "https://lenis.darkroom.engineering/",
+      "category": "motion",
+      "whyUseIt": "Reference implementation for syncing inertial scrolling with GSAP ticker and anchor jumps.",
+      "borrow": "Balanced damping/duration so scrolling feels responsive instead of floaty."
+    },
+    {
+      "title": "Easings.net",
+      "url": "https://easings.net/",
+      "category": "motion",
+      "whyUseIt": "Visualizes easing curves for UI entrances, wipes, and micro-interactions.",
+      "borrow": "Comparing `easeOutExpo` / `cubic-bezier(0.16, 1, 0.3, 1)` against linear scrub curves."
+    },
+    {
+      "title": "Three.js Examples",
+      "url": "https://threejs.org/examples/",
+      "category": "webgl",
+      "whyUseIt": "Official sandbox for lightweight buffer geometries, points materials, and camera parallax.",
+      "borrow": "Inspiration for reworking `ParticleField.ts` into the Signal chapter point-cloud terrain."
+    },
+    {
+      "title": "Codrops Demos",
+      "url": "https://tympanus.net/codrops/category/playground/",
+      "category": "webgl",
+      "whyUseIt": "Step-by-step interactive demos for clip-path portals, shaders, card stacks, and text scrambles.",
+      "borrow": "Techniques for silky GPU-composited card fan-outs and hover distortion."
+    },
+    {
+      "title": "The Book of Shaders",
+      "url": "https://thebookofshaders.com/",
+      "category": "webgl",
+      "whyUseIt": "Clear guide to procedural atmospheric gradients, grain, and elevation contours.",
+      "borrow": "Subtle grain and atmospheric glow to replace flat CSS placeholder gradients."
+    },
+    {
+      "title": "Space Grotesk — Google Fonts",
+      "url": "https://fonts.google.com/specimen/Space+Grotesk",
+      "category": "type-color",
+      "whyUseIt": "Specimen view for testing display weights, optical kerning, and uppercase tracking.",
+      "borrow": "Check tight tracking (`-0.04em` to `-0.06em`) on big headlines vs. looser body spacing."
+    },
+    {
+      "title": "JetBrains Mono — Google Fonts",
+      "url": "https://fonts.google.com/specimen/JetBrains+Mono",
+      "category": "type-color",
+      "whyUseIt": "Specimen view for inspecting micro telemetry labels and numeric tabular alignment.",
+      "borrow": "Ensure badges and coordinates remain legible at `1.1rem` (`11px`)."
+    },
+    {
+      "title": "Type-Scale Calculator",
+      "url": "https://typescale.com/",
+      "category": "type-color",
+      "whyUseIt": "Quickly compare modular display-to-body ratios.",
+      "borrow": "Tighten jump hierarchy between H1, H2, section labels, and body lead copy."
+    },
+    {
+      "title": "WebAIM Contrast Checker",
+      "url": "https://webaim.org/resources/contrastchecker/",
+      "category": "type-color",
+      "whyUseIt": "Verify text legibility on lavender (`#EAE6F8`), sunset (`#C88470`), and neon green (`#C0FB50`).",
+      "borrow": "Adjust muted text opacity so labels pass AA contrast (4.5:1 for normal text)."
+    },
+    {
+      "title": "Realtime Colors",
+      "url": "https://www.realtimecolors.com/",
+      "category": "type-color",
+      "whyUseIt": "Test full-page light/dark/accent token combinations on a live layout preview.",
+      "borrow": "Preview alternative muted shades or dusk/night backgrounds before editing `tokens.css`."
+    },
+    {
+      "title": "Squoosh",
+      "url": "https://squoosh.app/",
+      "category": "assets",
+      "whyUseIt": "In-browser compressor for exporting AVIF/WebP hero and background art.",
+      "borrow": "Trim `hero-protagonist.jpg` + `bg-lavender-sky.jpg` down from ~1.4 MB to <350 KB combined."
+    },
+    {
+      "title": "SVGOMG",
+      "url": "https://jakearchibald.github.io/svgomg/",
+      "category": "assets",
+      "whyUseIt": "Minify custom drone silhouettes, wireframe elevation contours, and folder-tab outlines.",
+      "borrow": "Cleaner SVG paths for the Signal telemetry artwork and icons."
+    }
+  ]
+}

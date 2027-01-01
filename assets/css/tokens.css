@@ -6,6 +6,7 @@
   --menu-radius: 2.0rem;
   --line-thickness: 1px;
   --content-max-width: 144.0rem;
+  --content-pad: 2.0rem;
 
   /* Color Palette - Anjishnu Spec */
   --color-bg-lavender: #EAE6F8;
@@ -59,4 +60,11 @@
   --theme-line-outer: rgba(255, 255, 255, 0.22);
   --theme-btn-bg: #FFFFFF;
   --theme-btn-text: #000000;
+}
+
+/* Wide enough to keep content clear of the left HUD rail */
+@media (min-width: 769px) {
+  :root {
+    --content-pad: calc(var(--menu-pad) + var(--menu-width) + 2.0rem);
+  }
 }

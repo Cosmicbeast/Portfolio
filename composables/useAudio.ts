@@ -69,8 +69,14 @@ export function useAudio() {
     }
   }
 
+  // Turn the drone on (no-op if already playing). Must be called from a user gesture.
+  const enableAudio = () => {
+    if (!isPlaying.value) toggleAudio()
+  }
+
   return {
     isPlaying: readonly(isPlaying),
-    toggleAudio
+    toggleAudio,
+    enableAudio
   }
 }

@@ -9,8 +9,8 @@
     },
     "sections": [
       {
-        "sectionId": "chapter-project",
-        "trigger": "#chapter-project",
+        "sectionId": "chapter-genesis",
+        "trigger": "#chapter-genesis",
         "start": "top top",
         "end": "bottom top",
         "scrub": 0.8,
@@ -20,30 +20,58 @@
             "target": ".hero-bg-layer",
             "type": "background",
             "speed": 0.06,
-            "to": { "yPercent": 8 },
+            "to": {
+              "yPercent": 8
+            },
+            "ease": "none"
+          },
+          {
+            "id": "hero-far-ridge",
+            "target": ".hero-ridge--far",
+            "type": "distant-horizon",
+            "speed": 0.1,
+            "to": {
+              "yPercent": 14
+            },
+            "ease": "none"
+          },
+          {
+            "id": "hero-headline",
+            "target": ".hero-headline",
+            "type": "headline-typography",
+            "speed": 0.22,
+            "to": {
+              "y": -120,
+              "opacity": 0
+            },
             "ease": "none"
           },
           {
             "id": "hero-bg-mist",
             "target": ".hero-bg-mist",
             "type": "atmosphere",
-            "speed": 0.10,
-            "to": { "y": -28, "opacity": 1 },
+            "speed": 0.1,
+            "to": {
+              "y": -28,
+              "opacity": 1
+            },
             "ease": "none"
           },
           {
-            "id": "hero-centerpiece",
-            "target": ".stage-hero__centerpiece",
-            "type": "foreground-artwork",
-            "speed": 0.14,
-            "to": { "y": 45, "scale": 0.92, "opacity": 0.35 },
-            "ease": "power2.inOut"
+            "id": "hero-near-ridge",
+            "target": ".hero-ridge--near",
+            "type": "foreground-rocks",
+            "speed": 0.3,
+            "to": {
+              "yPercent": -18
+            },
+            "ease": "none"
           }
         ]
       },
       {
-        "sectionId": "chapter-intro",
-        "trigger": "#chapter-intro",
+        "sectionId": "chapter-origin",
+        "trigger": "#chapter-origin",
         "start": "top bottom",
         "end": "bottom top",
         "scrub": 0.8,
@@ -53,62 +81,64 @@
             "target": ".intro-media-pill",
             "type": "secondary-artwork",
             "speed": 0.08,
-            "from": { "y": 16 },
-            "to": { "y": -16 },
-            "ease": "none"
-          },
-          {
-            "id": "intro-center-card",
-            "target": ".intro-col--center",
-            "type": "midground-card",
-            "speed": 0.06,
-            "from": { "y": 24 },
-            "to": { "y": -24 },
-            "ease": "none"
-          },
-          {
-            "id": "intro-spire-guardian",
-            "target": ".spire-warrior-card",
-            "type": "foreground-tall-artwork",
-            "speed": 0.16,
-            "from": { "y": 48 },
-            "to": { "y": -48 },
+            "from": {
+              "y": 16
+            },
+            "to": {
+              "y": -16
+            },
             "ease": "none"
           }
         ]
       },
       {
-        "sectionId": "chapter-keep",
-        "trigger": "#chapter-keep",
+        "sectionId": "chapter-signal",
+        "trigger": "#chapter-signal",
         "start": "top bottom",
         "end": "bottom top",
         "scrub": 1.0,
         "layers": [
           {
-            "id": "keep-sunset-haze",
+            "id": "signal-sunset-haze",
             "target": ".sunset-haze-grad",
             "type": "background",
             "speed": 0.05,
-            "from": { "yPercent": -6 },
-            "to": { "yPercent": 6 },
+            "from": {
+              "yPercent": -6
+            },
+            "to": {
+              "yPercent": 6
+            },
             "ease": "none"
           },
           {
-            "id": "keep-drone-aircraft",
+            "id": "signal-drone",
             "target": ".drone-aircraft",
             "type": "decorative-flight",
             "speed": 0.12,
-            "from": { "x": "0vw", "y": "0px" },
-            "to": { "x": "28vw", "y": "-28px" },
+            "from": {
+              "x": "0vw",
+              "y": "0px"
+            },
+            "to": {
+              "x": "28vw",
+              "y": "-28px"
+            },
             "ease": "none"
           },
           {
-            "id": "keep-headline",
+            "id": "signal-headline",
             "target": ".telemetry-headline",
             "type": "typography",
             "speed": 0.06,
-            "from": { "y": 36, "opacity": 0.25 },
-            "to": { "y": 0, "opacity": 1 },
+            "from": {
+              "y": 36,
+              "opacity": 0.25
+            },
+            "to": {
+              "y": 0,
+              "opacity": 1
+            },
             "start": "top 65%",
             "end": "center center",
             "scrub": 0.8,
@@ -117,28 +147,42 @@
         ]
       },
       {
-        "sectionId": "chapter-collectibles",
-        "trigger": "#chapter-collectibles",
+        "sectionId": "chapter-missions",
+        "trigger": "#chapter-missions",
         "start": "top 80%",
         "end": "bottom 20%",
         "scrub": 1.0,
         "layers": [
           {
-            "id": "collectibles-10k-watermark",
-            "target": ".collectibles-watermark",
+            "id": "missions-10k-watermark",
+            "target": ".missions-watermark",
             "type": "watermark-typography",
             "speed": 0.06,
-            "from": { "scale": 0.94, "opacity": 0.08, "y": 20 },
-            "to": { "scale": 1.06, "opacity": 0.14, "y": -20 },
+            "from": {
+              "scale": 0.94,
+              "opacity": 0.08,
+              "y": 20
+            },
+            "to": {
+              "scale": 1.06,
+              "opacity": 0.14,
+              "y": -20
+            },
             "ease": "none"
           },
           {
-            "id": "collectibles-deck-fan",
-            "target": ".collectible-card-item",
+            "id": "missions-deck-fan",
+            "target": ".mission-card-item",
             "type": "foreground-cards",
             "speed": 0.08,
-            "from": { "xPercent": 18, "opacity": 0.65 },
-            "to": { "xPercent": 0, "opacity": 1 },
+            "from": {
+              "xPercent": 18,
+              "opacity": 0.65
+            },
+            "to": {
+              "xPercent": 0,
+              "opacity": 1
+            },
             "start": "top 65%",
             "end": "center center",
             "scrub": 0.8,
@@ -148,37 +192,137 @@
         ]
       },
       {
-        "sectionId": "chapter-factions",
-        "trigger": "#chapter-factions",
-        "start": "top 70%",
-        "end": "center center",
-        "scrub": 0.8,
+        "sectionId": "chapter-archive",
+        "trigger": "#chapter-archive",
+        "start": "top 85%",
+        "end": "bottom 15%",
+        "scrub": 0.9,
         "layers": [
           {
-            "id": "citadel-mask-window",
-            "target": ".citadel-mask-window",
+            "id": "vault-watermark",
+            "target": ".vault-watermark",
+            "type": "watermark-typography",
+            "speed": 0.05,
+            "from": {
+              "y": 40,
+              "scale": 0.95
+            },
+            "to": {
+              "y": -40,
+              "scale": 1.04
+            },
+            "ease": "none"
+          },
+          {
+            "id": "vault-mask-window",
+            "target": ".vault-mask-window",
             "type": "mask-window",
-            "speed": 0.10,
-            "from": { "scale": 0.86, "borderRadius": "3.6rem" },
-            "to": { "scale": 1.0, "borderRadius": "2.0rem" },
+            "speed": 0.1,
+            "from": {
+              "scale": 0.92,
+              "y": 32
+            },
+            "to": {
+              "scale": 1.0,
+              "y": 0
+            },
+            "start": "top 85%",
+            "end": "center center",
+            "scrub": 0.8,
+            "ease": "power2.out"
+          },
+          {
+            "id": "vault-media-inner",
+            "target": ".vault-media-inner",
+            "type": "background",
+            "speed": 0.08,
+            "from": {
+              "scale": 1.12
+            },
+            "to": {
+              "scale": 1.0
+            },
+            "ease": "none"
+          },
+          {
+            "id": "vault-hud-ring",
+            "target": ".vault-hud-ring",
+            "type": "overlay-reticle",
+            "speed": 0.06,
+            "from": {
+              "rotation": -18
+            },
+            "to": {
+              "rotation": 22
+            },
+            "ease": "none"
+          },
+          {
+            "id": "vault-tint",
+            "target": ".vault-tint",
+            "type": "atmosphere",
+            "speed": 0.1,
+            "from": {
+              "opacity": 0.44
+            },
+            "to": {
+              "opacity": 0.08
+            },
+            "start": "top 80%",
+            "end": "center center",
+            "scrub": 0.8,
             "ease": "power2.out"
           }
         ]
       },
       {
-        "sectionId": "chapter-factions-overlook",
-        "trigger": "#chapter-factions-overlook",
+        "sectionId": "chapter-archive-dossier",
+        "trigger": "#chapter-archive-dossier",
         "start": "top bottom",
         "end": "bottom top",
         "scrub": 1.0,
         "layers": [
           {
+            "id": "overlook-bg-image",
+            "target": ".overlook-bg-image",
+            "type": "background",
+            "speed": 0.04,
+            "from": {
+              "yPercent": -6,
+              "scale": 1.08
+            },
+            "to": {
+              "yPercent": 6,
+              "scale": 1.02
+            },
+            "ease": "none"
+          },
+          {
+            "id": "dossier-watermark",
+            "target": ".dossier-watermark",
+            "type": "watermark-typography",
+            "speed": 0.05,
+            "from": {
+              "y": 36
+            },
+            "to": {
+              "y": -36
+            },
+            "ease": "none"
+          },
+          {
             "id": "overlook-character-bg",
             "target": ".overlook-character-bg",
             "type": "midground-character",
             "speed": 0.08,
-            "from": { "y": 24 },
-            "to": { "y": -24 },
+            "from": {
+              "y": 30,
+              "rotateZ": -2.5
+            },
+            "to": {
+              "y": -26,
+              "rotateZ": -1.5
+            },
             "ease": "none"
           },
           {
@@ -186,53 +330,114 @@
             "target": ".overlook-character-fg",
             "type": "foreground-character",
             "speed": 0.15,
-            "from": { "y": 45 },
-            "to": { "y": -40 },
+            "from": {
+              "y": 54,
+              "rotateZ": 2.5
+            },
+            "to": {
+              "y": -42,
+              "rotateZ": 1.5
+            },
             "ease": "none"
           }
         ]
       },
       {
-        "sectionId": "chapter-world",
-        "trigger": "#chapter-world",
+        "sectionId": "chapter-arsenal",
+        "trigger": "#chapter-arsenal",
         "start": "top bottom",
         "end": "bottom top",
         "scrub": 1.0,
         "layers": [
           {
-            "id": "keepers-wordmark",
-            "target": ".keepers-wordmark",
+            "id": "arsenal-wordmark",
+            "target": ".arsenal-wordmark",
             "type": "watermark-typography",
             "speed": 0.04,
-            "from": { "y": 30 },
-            "to": { "y": -30 },
+            "from": {
+              "y": 30
+            },
+            "to": {
+              "y": -30
+            },
             "ease": "none"
           },
           {
-            "id": "keepers-card-1",
-            "target": ".card--world",
-            "type": "triptych-card-1",
-            "speed": 0.09,
-            "from": { "y": 55, "rotateZ": -1.5 },
-            "to": { "y": -30, "rotateZ": 0 },
+            "id": "arsenal-tablist",
+            "target": ".arsenal-tablist",
+            "type": "midground-rail",
+            "speed": 0.06,
+            "from": {
+              "y": 40
+            },
+            "to": {
+              "y": -20
+            },
             "ease": "none"
           },
           {
-            "id": "keepers-card-2",
-            "target": ".card--keep",
-            "type": "triptych-card-2",
-            "speed": 0.14,
-            "from": { "y": 35, "rotateZ": 2 },
-            "to": { "y": -55, "rotateZ": 0 },
+            "id": "arsenal-panel",
+            "target": ".arsenal-panel",
+            "type": "foreground-panel",
+            "speed": 0.12,
+            "from": {
+              "y": 70,
+              "rotateZ": -0.8
+            },
+            "to": {
+              "y": -30,
+              "rotateZ": 0
+            },
+            "ease": "none"
+          }
+        ]
+      },
+      {
+        "sectionId": "chapter-comms",
+        "trigger": "#chapter-comms",
+        "start": "top bottom",
+        "end": "bottom top",
+        "scrub": 1.0,
+        "layers": [
+          {
+            "id": "comms-radar",
+            "target": ".comms-radar",
+            "type": "background",
+            "speed": 0.06,
+            "from": {
+              "yPercent": -10,
+              "rotation": -8
+            },
+            "to": {
+              "yPercent": 10,
+              "rotation": 8
+            },
             "ease": "none"
           },
           {
-            "id": "keepers-card-3",
-            "target": ".card--faction",
-            "type": "triptych-card-3",
+            "id": "comms-watermark",
+            "target": ".comms-watermark",
+            "type": "typography",
+            "speed": 0.12,
+            "from": {
+              "xPercent": 6
+            },
+            "to": {
+              "xPercent": -6
+            },
+            "ease": "none"
+          },
+          {
+            "id": "comms-panel",
+            "target": ".comms-panel",
+            "type": "foreground",
             "speed": 0.08,
-            "from": { "y": 65, "rotateZ": -1 },
-            "to": { "y": -20, "rotateZ": 0 },
+            "from": {
+              "y": 40
+            },
+            "to": {
+              "y": -20
+            },
             "ease": "none"
           }
         ]
@@ -248,9 +453,15 @@
             "id": "monolith-columns",
             "target": ".monolith-column",
             "type": "rising-monoliths",
-            "speed": 0.10,
-            "from": { "y": 50, "opacity": 0 },
-            "to": { "y": 0, "opacity": 1 },
+            "speed": 0.1,
+            "from": {
+              "y": 50,
+              "opacity": 0
+            },
+            "to": {
+              "y": 0,
+              "opacity": 1
+            },
             "stagger": 0.12,
             "ease": "power2.out"
           }

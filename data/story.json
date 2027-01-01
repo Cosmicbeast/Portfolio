@@ -1,85 +1,350 @@
 {
+  "_notes": "World: THE DRIFT — an original setting for this portfolio. Facts come from the resume; see implementationn.md section 10.",
+  "world": {
+    "name": "THE DRIFT",
+    "role": "SIGNALWRIGHT",
+    "handle": "COSMICBEAST",
+    "owner": "ANJISHNU"
+  },
+  "preloader": {
+    "boot": "// BOOTING RELAY",
+    "files": [
+      "relay_map_07.svg",
+      "signalwright_card.jpg",
+      "mission_log.json",
+      "archive_index.dat",
+      "ambient_drone.wav",
+      "comms_node.cfg"
+    ],
+    "soundPrompt": "CLICK ANYWHERE TO ENABLE SOUND",
+    "enterPrompt": "SCROLL OR CLICK TO ENTER THE DRIFT",
+    "mutedLabel": "[ ENTER WITHOUT SOUND ]"
+  },
   "chapters": {
-    "project": {
-      "id": "project",
-      "index": "• 001",
-      "badge": "• DECIMAL CARD",
-      "protagonist": "ANJISHNU PROTO-01",
-      "headline": "A FAMILIAR WORLD... SET ON A DIFFERENT PATH.",
-      "description": "Isolated within the New Eden safe zone, you witness humanity struggling to avoid descending into chaos.",
-      "videoLabel": "SEC_VIDEO_1P",
-      "guardianLabel": "• THE KEEP // GUARDIAN"
+    "genesis": {
+      "id": "genesis",
+      "badge": "• SIGNAL CARD // 001",
+      "alt": "The Signalwright: a portrait with a cyan ocular visor and a holographic wolf aura",
+      "headlineTop": "REBUILD",
+      "headlineBottom": "THE SIGNAL",
+      "tagline": "I turn messy real-world input into software people can use.",
+      "scrollCue": "SCROLL TO DESCEND",
+      "name": "ANJISHNU SRIVASTAVA",
+      "role": "FULL-STACK & MACHINE LEARNING DEVELOPER",
+      "missionsCta": "VIEW MISSIONS",
+      "cvCta": "DOWNLOAD CV"
     },
-    "keep": {
-      "id": "keep",
-      "index": "• 002",
-      "headline": "YOU ARE A KEEPER: AN AGENT OF POWER AND CHANGE IN THIS WORLD.",
-      "subHeadline": "WHAT WILL YOU DO WITH THIS POWER? WILL YOU CHOOSE TO PROTECT OR DESTROY? TO GIVE OR TO TAKE?",
-      "coordinates": "N 38°31' 14\" / E 120°15' 08\"",
-      "altitude": "ALT 3510 M",
-      "reticleLabel": "• KEEPERS SYMBOL"
+    "origin": {
+      "id": "origin",
+      "index": "• 001 // ORIGIN",
+      "headline": "THE NETWORK WENT SILENT. SOMEONE HAD TO REBUILD THE SIGNAL.",
+      "description": "I'm Anjishnu, a computer science undergraduate at ABES Institute of Technology and a web developer at Floydschool. I build full-stack and AI applications: systems that read invoices, explain credit risk and translate sign language.",
+      "videoLabel": "RELAY_FEED_01"
     },
-    "collectibles": {
-      "id": "collectibles",
-      "index": "• 003",
-      "watermark": "10K",
-      "category": "• INITIAL COLLECTION",
-      "headline": "10,000 UNIQUE DIGITAL COLLECTIBLES.",
-      "description": "Every Keeper is born, endowed with attributes from a collection of over 400 meticulously hand-painted assets. They are personable, iconic possessions that represent Anjishnu's foundational pillars of evolution, inclusion, and imagination.",
-      "cards": [
-        { "id": "01", "name": "LILAC AURA", "role": "OPERATIVE", "attr": "AURA // FLAME" },
-        { "id": "02", "name": "RESPIRATOR", "role": "VANGUARD", "attr": "GEAR // DATA" },
-        { "id": "03", "name": "CYBER VISOR", "role": "SENTINEL", "attr": "OCULAR // 01" },
-        { "id": "04", "name": "RONIN COLLAR", "role": "INFILTRATOR", "attr": "ARMOR // CARBON" }
+    "signal": {
+      "id": "signal",
+      "index": "• 002 // SIGNAL",
+      "headline": "I BUILD SYSTEMS THAT FIND THE SIGNAL IN THE NOISE.",
+      "subHeadline": "From raw input to a clear answer.",
+      "coordinates": "RELAY 07 // ORBIT 412 KM",
+      "altitude": "SIGNAL LOCKED",
+      "reticleLabel": "• SIGNALWRIGHT SIGIL",
+      "statsLabel": "• RELAY TELEMETRY",
+      "stats": [
+        {
+          "value": 3,
+          "decimals": 0,
+          "suffix": "",
+          "label": "AI SYSTEMS BUILT"
+        },
+        {
+          "value": 3,
+          "decimals": 0,
+          "suffix": "",
+          "label": "ROLES HELD"
+        },
+        {
+          "value": 3,
+          "decimals": 0,
+          "suffix": "",
+          "label": "COMPETITION PLACINGS"
+        },
+        {
+          "value": 20,
+          "decimals": 0,
+          "suffix": "",
+          "label": "SIGNS IN THE ISL VOCABULARY"
+        }
       ]
     },
-    "factions": {
-      "id": "factions",
-      "citadelBadge": "• FACTIONS",
-      "citadelTitle": "THE FLOATING RING CITADEL",
-      "overlookIndex": "• 002 • FACTIONS",
-      "overlookTagline": "One world, two factions. Divided in belief, united in purpose.",
-      "prompt": "CLICK & HOLD"
-    },
-    "world": {
-      "id": "world",
-      "wordmark": "KEEPERS",
-      "prompt": "What path will you forge as you become the Keeper of your destiny?",
-      "actionLink": "• BECOME A KEEPER",
+    "missions": {
+      "id": "missions",
+      "index": "• 003 // MISSIONS",
+      "watermark": "OPS",
+      "category": "• MISSION LOG",
+      "headline": "EVERY PROJECT IS A MISSION FLOWN THROUGH THE DRIFT.",
+      "description": "Each card is a mission: a problem, the stack I carried into it, and what came back online. Select one to open its log.",
+      "engagedLabel": "SYSTEM ENGAGED",
       "cards": [
-        { "label": "• THE WORLD", "sub": "TERRAIN // 01" },
-        { "label": "• THE KEEP", "sub": "ENERGY // SPIRE" },
-        { "label": "• FACTION", "sub": "OCULAR // CLOSEUP" }
+        {
+          "id": "01",
+          "name": "SIGNATECH",
+          "role": "TEAM PROJECT",
+          "attr": "PYTHON · MEDIAPIPE · ONNX · NLP",
+          "summary": "Translates Indian Sign Language from a webcam into sentences and speech, in real time. I worked on the backend, NLP, speech and integration.",
+          "href": "https://github.com/Cosmicbeast/signatech"
+        },
+        {
+          "id": "02",
+          "name": "CREDITSIGHT AI",
+          "role": "HACKATHON // TEAM CREDNOVA",
+          "attr": "NEXT.JS · FASTAPI · LANGGRAPH · XGBOOST",
+          "summary": "Scores credit risk for people without a credit history, and shows the reasons behind each score. A prototype trained on synthetic data.",
+          "href": "https://github.com/Cosmicbeast/cred-ai"
+        },
+        {
+          "id": "03",
+          "name": "INVOICE PROCESSING",
+          "role": "DATA PIPELINE",
+          "attr": "PYTHON · OPENCV · TESSERACT · PANDAS",
+          "summary": "Turns invoice images into structured records, checks the arithmetic, dates and missing fields, then exports clean data.",
+          "href": "https://github.com/Cosmicbeast/Automated-Invoice-Processing"
+        },
+        {
+          "id": "04",
+          "name": "THE DRIFT",
+          "role": "PORTFOLIO // LIVE",
+          "attr": "NUXT 3 · GSAP · LENIS",
+          "summary": "This site: a scroll-driven story world with a HUD frame, layered parallax and generated sound.",
+          "href": "https://github.com/Cosmicbeast/Portfolio"
+        }
       ]
+    },
+    "archive": {
+      "id": "archive",
+      "vaultBadge": "• 004 // THE ARCHIVE",
+      "vaultTitle": "THE RELAY VAULT",
+      "vaultWatermark": "ARCHIVE",
+      "vaultCaption": "• SECTOR 07 // SERVICE RECORD",
+      "vaultCoords": "ARC 07 // 28.61° N · 77.20° E",
+      "vaultScrollCue": "SCROLL TO DECRYPT",
+      "vaultMeta": [
+        { "label": "SECTOR", "value": "07 // RELAY" },
+        { "label": "RECORDS", "value": "04 ENTRIES" },
+        { "label": "AWARDS", "value": "03 PLACED" },
+        { "label": "ACCESS", "value": "ENCRYPTED" }
+      ],
+      "dossierIndex": "• 004 • DOSSIER",
+      "dossierWatermark": "DOSSIER",
+      "dossierTagline": "Every mission leaves a record. Decrypt mine.",
+      "dossierHeaderLabel": "// DECRYPTED SERVICE RECORD",
+      "dossierClearance": "ACCESS GRANTED",
+      "dossierLockedLabel": "ENCRYPTED",
+      "sentinelLabel": "RELAY SENTINEL",
+      "courierLabel": "ARCHIVE COURIER",
+      "prompt": "CLICK & HOLD",
+      "decryptingLabel": "DECRYPTING",
+      "unlockedLabel": "DECRYPTED",
+      "entries": [
+        {
+          "status": "active",
+          "period": "SEPT 2026 — NOW",
+          "role": "WEB DEVELOPER",
+          "org": "FLOYDSCHOOL",
+          "note": "Building and maintaining web application features with the development team."
+        },
+        {
+          "status": "completed",
+          "period": "JUN — JUL 2026",
+          "role": "PYTHON PROGRAMMING INTERN",
+          "org": "CODEALPHA",
+          "note": "Built an OCR and CNN project that recognises text and characters in images."
+        },
+        {
+          "status": "completed",
+          "period": "APR — JUN 2026",
+          "role": "MACHINE LEARNING INTERN",
+          "org": "PERSERVEX",
+          "note": "Built an invoice pipeline with OpenCV, Tesseract OCR and Pandas."
+        },
+        {
+          "status": "active",
+          "period": "2024 — 2028",
+          "role": "B.TECH, COMPUTER SCIENCE AND ENGINEERING",
+          "org": "ABES INSTITUTE OF TECHNOLOGY",
+          "note": ""
+        }
+      ],
+      "statusLabels": {
+        "completed": "COMPLETED",
+        "active": "ACTIVE"
+      },
+      "showLabel": "SHOW RECORD",
+      "commendationsTitle": "• COMMENDATIONS",
+      "commendations": [
+        {
+          "place": "WINNER, SENSOR TECHNOLOGY",
+          "event": "SCITECH FARE 1.0",
+          "note": "Built a smart garbage segregation system."
+        },
+        {
+          "place": "2ND PLACE",
+          "event": "CODE-E-BAAZIGAR",
+          "note": "Timed data structures and algorithms contest."
+        },
+        {
+          "place": "2ND RUNNER-UP, BUG-SENSE",
+          "event": "HACK-A-THON-2K26, IMS GHAZIABAD",
+          "note": "Found website errors and security vulnerabilities."
+        }
+      ]
+    },
+    "arsenal": {
+      "id": "arsenal",
+      "wordmark": "ARSENAL",
+      "prompt": "The tools I carry into every mission.",
+      "actionLink": "• OPEN A CHANNEL",
+      "cards": [
+        {
+          "id": "intelligence",
+          "label": "• INTELLIGENCE",
+          "title": "INTELLIGENCE",
+          "sub": "PYTHON // XGBOOST // OPENCV",
+          "description": "Models that read images, language and behaviour, and can explain the answer they give.",
+          "tag": "VISION • LANGUAGE • RISK",
+          "skills": [
+            "Python",
+            "XGBoost",
+            "SHAP",
+            "LangGraph",
+            "OpenCV",
+            "Tesseract OCR",
+            "TensorFlow Lite",
+            "ONNX",
+            "NLP"
+          ]
+        },
+        {
+          "id": "interface",
+          "label": "• INTERFACE",
+          "title": "INTERFACE",
+          "sub": "REACT // NEXT.JS // CSS",
+          "description": "The part people touch: dashboards, live views and sites that make a complex system easy to use.",
+          "tag": "WEB • MOBILE",
+          "skills": [
+            "JavaScript",
+            "React",
+            "Next.js",
+            "HTML / CSS",
+            "Bootstrap",
+            "Flutter",
+            "UI/UX"
+          ]
+        },
+        {
+          "id": "systems",
+          "label": "• SYSTEMS",
+          "title": "SYSTEMS",
+          "sub": "FASTAPI // WEBSOCKETS // JAVA",
+          "description": "The machinery behind the frame: APIs, live data and the fundamentals that keep it dependable.",
+          "tag": "BACKEND • FOUNDATIONS",
+          "skills": [
+            "FastAPI",
+            "WebSockets",
+            "Java",
+            "C",
+            "Data structures",
+            "Algorithms",
+            "OOP",
+            "Git"
+          ]
+        }
+      ],
+      "tabsLabel": "Tool disciplines",
+      "engagedLabel": "SYSTEM ENGAGED"
+    },
+    "comms": {
+      "id": "comms",
+      "index": "• 005 // COMMS NODE",
+      "headline": "OPEN A CHANNEL.",
+      "lede": "Freelance mission, full-time role or a wild collaboration: send a transmission and it lands straight in my inbox.",
+      "responseTime": "RESPONSE: 24–48 HOURS",
+      "email": "contact@cosmicbeast.dev",
+      "categories": [
+        "Freelance Project",
+        "Full-time Role",
+        "Collaboration",
+        "Other"
+      ],
+      "submitLabel": "TRANSMIT TRANSMISSION"
     },
     "footer": {
-      "sidebarTelemetry": "// INITIALIZING\nNEW FILES IN DATABASE\nSEC_VIDEO_1P",
+      "sidebarTelemetry": "// RELAY ONLINE\nNEW FILES IN ARCHIVE\nRELAY_FEED_01",
+      "status": "[ SYSTEM STATUS: ONLINE // DRIFT SECURE NODE ]",
       "columns": [
         {
-          "title": "• DISCOVER MORE",
+          "title": "• DISCOVER",
           "links": [
-            { "label": "STORY", "href": "#chapter-project" },
-            { "label": "THE KEEP", "href": "#chapter-keep" },
-            { "label": "FACTIONS", "href": "#chapter-factions" },
-            { "label": "THE WORLD", "href": "#chapter-world" }
+            {
+              "label": "GENESIS",
+              "href": "#chapter-genesis"
+            },
+            {
+              "label": "MISSIONS",
+              "href": "#chapter-missions"
+            },
+            {
+              "label": "ARCHIVE",
+              "href": "#chapter-archive"
+            },
+            {
+              "label": "COMMS NODE",
+              "href": "#chapter-comms"
+            }
           ]
         },
         {
-          "title": "• JOIN THE CONVERSATION",
+          "title": "• CONNECT",
           "links": [
-            { "label": "TWITTER / X", "href": "https://twitter.com/anjishnu" },
-            { "label": "DISCORD SERVER", "href": "https://discord.gg/anjishnu" },
-            { "label": "GITHUB REPO", "href": "https://github.com/Cosmicbeast/Portfolio" }
+            {
+              "label": "GITHUB",
+              "href": "https://github.com/Cosmicbeast"
+            },
+            {
+              "label": "LINKEDIN",
+              "href": "https://www.linkedin.com/in/Anjishnu-srivastava"
+            }
           ]
         },
         {
-          "title": "• MORE DETAILS",
-          "contactEmail": "CONTACT@COSMICBEAST.IO",
-          "ctaButton": "DOWNLOAD BRAND BOOK"
+          "title": "• DIRECT LINE",
+          "contactEmail": "contact@cosmicbeast.dev",
+          "ctaButton": "DOWNLOAD DOSSIER (CV)",
+          "ctaHref": ""
         }
       ],
       "wordmark": "ANJISHNU",
-      "copyright": "© 2026 ANJISHNU. ALL RIGHTS RESERVED."
+      "copyright": "© 2026 ANJISHNU // THE DRIFT"
     }
+  },
+  "bridge": {
+    "marquee": [
+      [
+        "THE DRIFT",
+        "SIGNAL RESTORED",
+        "THE DRIFT",
+        "SIGNAL RESTORED"
+      ],
+      [
+        "DESIGN",
+        "MOTION",
+        "ENGINEERING",
+        "STORY",
+        "DESIGN",
+        "MOTION",
+        "ENGINEERING",
+        "STORY"
+      ]
+    ]
   }
 }

@@ -1,14 +1,22 @@
 {
   "tabs": [
-    { "id": "project", "label": "PROJECT", "target": "#chapter-project", "order": 1 },
-    { "id": "keep", "label": "THE KEEP", "target": "#chapter-keep", "order": 2 },
-    { "id": "factions", "label": "FACTIONS", "target": "#chapter-factions", "order": 3 },
-    { "id": "world", "label": "THE WORLD", "target": "#chapter-world", "order": 4 }
+    { "id": "genesis", "label": "GENESIS", "target": "#chapter-genesis", "order": 1 },
+    { "id": "missions", "label": "MISSIONS", "target": "#chapter-missions", "order": 2 },
+    { "id": "archive", "label": "ARCHIVE", "target": "#chapter-archive", "order": 3 },
+    { "id": "arsenal", "label": "ARSENAL", "target": "#chapter-arsenal", "order": 4 }
   ],
-  "auth": {
-    "label": "SIGN IN",
-    "href": "#auth"
+  "portal": {
+    "label": "PORTAL // COMMS",
+    "target": "#chapter-comms"
   },
+  "menu": [
+    { "index": "01", "label": "GENESIS // ORIGIN", "target": "#chapter-genesis" },
+    { "index": "02", "label": "SIGNAL // PHILOSOPHY", "target": "#chapter-signal" },
+    { "index": "03", "label": "MISSIONS // PROJECTS", "target": "#chapter-missions" },
+    { "index": "04", "label": "ARCHIVE // DOSSIER", "target": "#chapter-archive" },
+    { "index": "05", "label": "ARSENAL // TOOLS", "target": "#chapter-arsenal" },
+    { "index": "06", "label": "COMMS NODE // CONTACT", "target": "#chapter-comms" }
+  ],
   "hud": {
     "audioCode": "[01]",
     "crosshairIcon": "diamond"

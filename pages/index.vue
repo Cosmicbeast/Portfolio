@@ -1,43 +1,45 @@
 <script setup lang="ts">
-// Main continuous visual narrative assembly strictly matching refer.mp4 sequence
+// The Drift: a story-world portfolio told as one continuous scroll
 import SectionHero from '~/components/sections/SectionHero.vue'
 import SectionIntroSplit from '~/components/sections/SectionIntroSplit.vue'
-import SectionKeepTelemetry from '~/components/sections/SectionKeepTelemetry.vue'
+import SectionSignal from '~/components/sections/SectionSignal.vue'
 import SectionMatrixWipe from '~/components/sections/SectionMatrixWipe.vue'
-import SectionCollectibles from '~/components/sections/SectionCollectibles.vue'
-import SectionFactionsCitadel from '~/components/sections/SectionFactionsCitadel.vue'
-import SectionFactionsOverlook from '~/components/sections/SectionFactionsOverlook.vue'
-import SectionWorldKeepers from '~/components/sections/SectionWorldKeepers.vue'
+import SectionMissions from '~/components/sections/SectionMissions.vue'
+import SectionArchiveVault from '~/components/sections/SectionArchiveVault.vue'
+import SectionArchiveDossier from '~/components/sections/SectionArchiveDossier.vue'
+import SectionArsenal from '~/components/sections/SectionArsenal.vue'
+import SectionCommsNode from '~/components/sections/SectionCommsNode.vue'
 import TheFooterMonoliths from '~/components/layout/TheFooterMonoliths.vue'
 </script>
 
 <template>
   <div class="story-experience">
-    <!-- Chapter 01: Hero Genesis Stage -->
+    <!-- 01 Genesis: hero card over the parallax sky -->
     <SectionHero />
 
-    <!-- Chapter 02: Narrative Intro Split (A Familiar World) -->
+    <!-- 01 Origin: who the Signalwright is (about) -->
     <SectionIntroSplit />
 
-    <!-- Chapter 03 & 04: The Keep Telemetry & Philosophical Statement -->
-    <SectionKeepTelemetry />
+    <!-- 02 Signal: panoramic telemetry + core philosophy -->
+    <SectionSignal />
 
-    <!-- Chapter 04 Bridge: Theatrical Vertical Capsule Matrix Wipe -->
+    <!-- Bridge: vertical capsule matrix wipe -->
     <SectionMatrixWipe />
 
-    <!-- Chapter 05: 10,000 Digital Collectibles Horizontal Showcase -->
-    <SectionCollectibles />
+    <!-- 03 Missions: project deck + engaged mission log -->
+    <SectionMissions />
 
-    <!-- Chapter 06A: Floating Ring Citadel Metropolis Mask -->
-    <SectionFactionsCitadel />
+    <!-- 04 Archive: relay vault mask, then click & hold to decrypt the service record -->
+    <SectionArchiveVault />
+    <SectionArchiveDossier />
 
-    <!-- Chapter 06B: Balcony Factions Overlook with Click & Hold Reticle -->
-    <SectionFactionsOverlook />
+    <!-- 05 Arsenal: tool disciplines triptych -->
+    <SectionArsenal />
 
-    <!-- Chapter 07 & 08: Brutalist KEEPERS Watermark & Triptych Climax -->
-    <SectionWorldKeepers />
+    <!-- 06 Comms Node: contact form -->
+    <SectionCommsNode />
 
-    <!-- Chapter 09: 3 Black Monolith Columns and ANJISHNU Exit Footer -->
+    <!-- Exit: rising monolith footer -->
     <TheFooterMonoliths />
   </div>
 </template>
@@ -46,6 +48,6 @@ import TheFooterMonoliths from '~/components/layout/TheFooterMonoliths.vue'
 .story-experience {
   position: relative;
   width: 100%;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 </style>

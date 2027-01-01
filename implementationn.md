@@ -1,380 +1,323 @@
-# KPRverse-Inspired Immersive Developer Portfolio
+# The Drift — Portfolio Plan v2
 
-Build a dark, cinematic, immersive portfolio website for a software developer / freelancer, inspired by the techniques and feel of [kprverse.com](https://kprverse.com/).
+A cinematic, scroll-driven portfolio for Anjishnu (Cosmicbeast), using the choreography of [kprverse.com](https://kprverse.com/) as its main reference.
 
-## User Review Required
+This replaces plan v1 (still in git history). Where `.agents/AGENTS.md` lists other component names or phases, **this file wins** until AGENTS.md is updated (Phase 6). Progress is tracked in `task.md`.
 
-> [!IMPORTANT]
-> **Scope is large.** This plan covers ~30 components, Three.js 3D, GSAP + Lenis smooth scroll, ambient audio, a preloader, and 6 content pages. It will be built in phases. Please confirm you're comfortable with this scope, or let me know which features to cut or defer.
-
-> [!WARNING]
-> **Three.js adds significant complexity.** The 3D hero scene alone can take considerable effort to tune. We can start with a simpler particle/geometry system and evolve it. If you'd prefer to skip Three.js initially and add it later, let me know.
-
-> [!IMPORTANT]
-> **Content needed from you.** I'll use placeholder text to start, but eventually you'll need to provide: your name/tagline, about copy, project list (titles, descriptions, images, links), work experience timeline, skill list, and contact details.
-
-## Open Questions
-
-> [!IMPORTANT]
-> 1. **Your name / brand identity?** — KPRverse has a strong logo mark. Do you have a personal logo, monogram, or should I design one into the HUD frame?
-> 2. **Color accent preference?** — KPRverse uses neon green `#c0fb50`. Do you want to keep that cyberpunk green, or prefer a different accent (electric blue, purple, orange, etc.)?
-> 3. **Domain / deployment?** — Planning to deploy on Vercel, Netlify, or something else? This affects the Nuxt config.
-> 4. **How many projects to showcase?** — Rough number so I can design the grid/gallery layout appropriately (3–5, 5–10, 10+).
+**Sources for the KPR notes:** `refer.mp4` (27 s homepage recording; times below refer to it), the live `/about` page, and `guide.md`. Items marked *(guide)* come only from `guide.md` and are not visible in the recording.
 
 ---
 
-## Proposed Changes
+## 1. Where the site stands
 
-### Tech Stack
+The chapters, HUD, preloader, parallax config and copy exist, and `npm run build` passes. The gap to KPR is mostly in how chapters connect:
 
-| Layer | Choice | Rationale |
+| Gap | Evidence in the code | What KPR does |
 |---|---|---|
-| **Framework** | Nuxt 3 (Vue 3) | Same as KPRverse — SSR, file-based routing, composables |
-| **Bundler** | Vite (built-in) | Fast dev, hashed production chunks |
-| **3D** | Three.js | Immersive hero scene (particles / geometry) |
-| **Smooth Scroll** | Lenis | Open-source, production-ready (KPRverse rolls custom — Lenis is equivalent and battle-tested) |
-| **Animation** | GSAP + ScrollTrigger | Industry-standard for scroll-triggered and timeline animations |
-| **Fonts** | `Space Grotesk` (headings) + `JetBrains Mono` (mono/UI) via Google Fonts | Modern developer aesthetic — free alternatives to KPRverse's paid fonts |
-| **Styling** | Vanilla CSS with CSS custom properties + scoped Vue styles | Matching KPRverse's token-driven scoped CSS architecture |
+| Chapters scroll past instead of playing out | No `pin` or `position: sticky` in any section | Holds a scene on screen while its content changes |
+| Chapters stack with plain edges | Only Matrix Wipe is a real transition | Every chapter change is a designed hand-off |
+| The hero card is not carried forward | Origin uses a different asset, `card-signalwright.jpg`, which is missing | The hero image shrinks and becomes a card in the next layout |
+| Very little artwork | Only 2 images in `public/images`; the rest are fallbacks | Painted full-screen scenes in every chapter |
+| 3D is built but never shown | `HeroScene.vue` is not used by any page or component | A point-cloud terrain drifts through the sky scene |
+| No text scramble | No scramble component exists | Text decodes and types on *(guide; typing seen at 22.7 s)* |
+| Projects have no depth | Mission cards show a summary and one link | n/a: a portfolio needs this more than KPR does |
 
 ---
 
-### Architecture Overview
+## 2. Rules for using KPR as a reference
 
-```
-Portfolio/
-├── nuxt.config.ts              # Nuxt config, meta, fonts, modules
-├── app.vue                     # Root app (layout slot, global providers)
-├── assets/
-│   ├── css/
-│   │   ├── reset.css           # CSS reset
-│   │   ├── tokens.css          # Design tokens (colors, spacing, z-index)
-│   │   ├── typography.css      # Font-face declarations, type scale
-│   │   └── utilities.css       # Utility classes (flex, full, etc.)
-│   ├── audio/
-│   │   └── ambient.mp3         # Background ambient audio
-│   └── fonts/                  # Self-hosted font files (if any)
-├── components/
-│   ├── layout/                 # Shell & layout components
-│   ├── nav/                    # Navigation components
-│   ├── animation/              # Animation primitive components
-│   ├── ui/                     # Buttons, cards, UI primitives
-│   ├── three/                  # Three.js scene & objects
-│   └── sections/               # Page section components
-├── composables/
-│   ├── useRaf.ts               # requestAnimationFrame loop
-│   ├── useScrollTrigger.ts     # Scroll-triggered animation helper
-│   ├── useLenis.ts             # Lenis smooth scroll integration
-│   ├── useAudio.ts             # Ambient audio state
-│   └── usePreloader.ts         # Preloader state & progress
-├── layouts/
-│   └── default.vue             # Default layout (frame + smooth scroll + canvas)
-├── pages/
-│   └── index.vue               # Homepage (all sections)
-├── plugins/
-│   ├── lenis.client.ts         # Lenis client-only plugin
-│   └── gsap.client.ts          # GSAP + ScrollTrigger client-only plugin
-├── public/
-│   ├── favicon.svg
-│   └── og.jpg
-└── package.json
-```
+**Borrow the mechanics:** folder-tab masks, pinned scenes, the docking card, card deck, colour rhythm, HUD behaviour, small mono labels against large headlines.
+
+**Do not copy the property:** no KPR characters, artwork, logo, lettering, fonts or written copy. The Drift keeps its own world, palette accents and wolf / relay / signal imagery.
+
+**Leave out:** wallet, mint, NFT gallery, live counters, language switcher, "resolution not supported" gate. The site must work at every size.
+
+**Portfolio first.** KPR can make visitors wait; a recruiter won't. Every effect has to pass these:
+1. Name, role and a link to the work are visible on the first screen after the preloader.
+2. Missions is one click away at any time.
+3. No key information exists only behind a hover, a hold or a sound.
 
 ---
 
-### Component Breakdown (~30 components)
+## 3. Signature moves to build
 
-#### Layout / Shell (4 components)
+Ordered by impact. The first three do most of the work.
 
-##### [NEW] `components/layout/TheFrame.vue`
-- Fixed full-viewport HUD-style border overlay (inspired by KPRverse's `the-frame-layer`)
-- Thin border with rounded corners, sits on top of all content
-- Houses nav bar at top, logo mark on left sidebar, audio toggle at bottom-left
-- Light/dark frame theme that shifts per section via scroll position
+### M1 · Folder-tab portal — *KPR 14.7–20.4 s*
+The next chapter rises as a folder-shaped window, slightly tilted, over a blank page. It straightens and grows until it fills the screen, while a violet tint clears to full colour. KPR repeats this between its big scenes, which is what makes the site feel like one piece.
 
-##### [NEW] `components/layout/TheFrameProgress.vue`
-- Horizontal progress bar in the top nav bar
-- Shows scroll depth as a thin animated line (`transform: translateX`)
+- **Use for:** Missions → Archive Vault, and Vault → Dossier.
+- **Build:** `components/animation/FolderPortal.vue`, with a slot for the scene. Animate a `clip-path` using the same silhouette as `FolderTabCard`, plus `scale` and `rotate`. Tint is an overlay fading by `opacity`.
+- **Note:** `clip-path` is an exception to the "transform and opacity only" rule. If it drops frames on a phone, use a static mask and animate scale only.
 
-##### [NEW] `components/layout/SmoothScroll.vue`
-- Wrapper component integrating Lenis smooth scroll
-- Provides the lerped, buttery scroll feel matching KPRverse
+### M2 · Docking hero card — *KPR 0–2.3 s*
+The hero portrait shrinks from a near full-screen folder card and lands as a small card in the Origin layout. The sky fades to white around it.
 
-##### [NEW] `components/layout/ThePreloader.vue`
-- Full-screen preloader (white bg, black text — inverted from main dark theme)
-- Loading progress bar, file name ticker, audio opt-in CTA
-- Fades out when all assets (Three.js scene, fonts, images) are loaded
+- **Use for:** Genesis → Origin.
+- **Build:** one shared card element across both sections, moved with GSAP Flip (included in the installed `gsap` package). Origin reuses `hero-protagonist.jpg`, so `card-signalwright.jpg` is no longer needed.
 
----
+### M3 · Pinned sky with changing statements — *KPR 4.5–6.8 s*
+The scene holds. The first statement leaves, dark mountains rise from below, a craft crosses with a thin trajectory line, and a second statement arrives in the opposite corner.
 
-#### Navigation (4 components)
+- **Use for:** Signal.
+  - Beat 1: "I BUILD SYSTEMS THAT FIND THE SIGNAL IN THE NOISE."
+  - Beat 2: "FROM RAW INPUT TO A CLEAR ANSWER.", with the stats counting up.
+- **Build:** pin for about 150vh, with one scrubbed timeline. Rework the unused `ParticleField.ts` into a **point-cloud terrain** at lower right. This gives Three.js one clear job.
 
-##### [NEW] `components/nav/TheNavDesktop.vue`
-- Desktop top navigation inside the HUD frame bar
-- Section links (About, Projects, Experience, Skills, Contact) with `hacky-text` scramble on hover
-- Dot indicator for active section (tracks scroll position)
+### M4 · Mission deck — *KPR 9.1–13.6 s*
+One large card fills the screen, shrinks into the stack, then the stack fans out into a curved row with a centre marker. The headline and description sit above.
 
-##### [NEW] `components/nav/TheNavMobile.vue`
-- Mobile top bar with burger button + logo
-- Fixed position, theme-aware (light/dark border colors)
+- **Use for:** Missions.
+- **Build:** a pinned fan-out, then drag, arrow keys and buttons to move between cards. The centre card opens its case study.
+- **Scale it honestly:** KPR has thousands of characters; this has four missions (section 10). Use one large card each and never pad with "CLASSIFIED" duplicates.
 
-##### [NEW] `components/nav/TheMenu.vue`
-- Full-screen hamburger menu overlay
-- Large typography nav items with highlight-on-hover background fill
-- Blur + contrast filter for frosted/glitchy edge effect
-- Social links + contact info section at bottom
+### M5 · Wordmark reveal — *KPR 21.5–22.7 s*
+The previous scene lifts away to uncover a giant wordmark. Cards swing in on their vertical axis and settle over the letters.
 
-##### [NEW] `components/nav/MenuNavItem.vue`
-- Individual menu item with oversized font, hover highlight background, and sound effect
+- **Use for:** Dossier → Arsenal. The three discipline cards are the three swinging cards and still act as the existing tabs.
 
----
+### M6 · Capsule wipe — *KPR 7.9 s*
+White vertical capsules grow from thin slots until they cover the screen.
 
-#### Animation Primitives (4 components)
+- **Use for:** Signal → Missions. `SectionMatrixWipe.vue` already exists. Pin it, let the capsules cover the Signal scene itself, and move the marquee off this moment so that only one idea plays at a time.
 
-##### [NEW] `components/animation/ScrambleText.vue`
-- Text scramble / typewriter effect (equivalent to KPRverse's `hacky-text`)
-- Props: `text`, `trigger` (hover, scroll, mount), `speed`, `chars` (scramble charset)
-- Randomly cycles through characters before resolving to final text
+### M7 · HUD details — *throughout*
+- **Progress block:** KPR's progress is a pale block growing behind the nav, not a hairline. Change `HudProgressBar` to match.
+- **Colour flip:** frame, icons and tabs invert as scenes change. This exists; retime it to the new transitions.
+- **Scramble labels:** `ScrambleText.vue` on nav hover and chapter labels only. Reserve the final width to avoid layout shift, and keep the real text readable by screen readers.
+- **Hover sounds** *(guide)*: a quiet tick through the existing `useAudio`, only when sound is on.
 
-##### [NEW] `components/animation/LinkHover.vue`
-- Sliding background fill that sweeps left-to-right on hover
-- Wraps any text link/button for consistent hover interaction
-
-##### [NEW] `components/animation/ScrollReveal.vue`
-- Generic scroll-triggered reveal wrapper
-- Props: `animation` (fade-up, fade-in, slide-left, etc.), `delay`, `duration`
-- Uses GSAP + ScrollTrigger under the hood
-
-##### [NEW] `components/animation/DotLabel.vue`
-- Small dot indicator + uppercase label — used for section headers (e.g., `● ABOUT ME`)
+### M8 · Footer finale — *KPR 23.8–26.1 s*
+Black columns rise over the white page, then the wordmark fills the screen edge to edge. Links invert to a solid block on hover. `TheFooterMonoliths.vue` exists; size "ANJISHNU" to the full width and check the reveal.
 
 ---
 
-#### UI Primitives (5 components)
+## 4. Chapter storyboard
 
-##### [NEW] `components/ui/BtnMain.vue`
-- Primary CTA button with corner-cut SVG shape (matching KPRverse aesthetic)
-- Hover: fills solid, text color inverts
-- Props: `theme` (dark/light/accent), `href`, `fill`
+Background colour alternates on purpose. KPR goes violet → white → sunset → white → violet → night → pink → white → black, and that rhythm stops a long scroll from blurring together.
 
-##### [NEW] `components/ui/BtnBurger.vue`
-- Animated hamburger → X toggle with SVG lines
+| # | Chapter | Visitor learns | Background | Scroll behaviour | Exit |
+|---|---|---|---|---|---|
+| 0 | Preloader | Whose site this is | White | Up to 100%, then enter with or without sound | Slides up |
+| 1 | Genesis | Name, role, link to work | Lavender | Pinned, ~100vh | **M2** card docks |
+| 1b | Origin | Who Anjishnu is | White | Free scroll | Fade to sunset |
+| 2 | Signal | How they work, key numbers | Sunset | Pinned, ~150vh (**M3**) | **M6** capsules |
+| 3 | Missions | The projects | White → violet | Pinned, ~150vh (**M4**) | **M1** portal |
+| 4 | Archive Vault | Sets up the service record | Night blue | Pinned, ~80vh | **M1** portal |
+| 4b | Dossier | Experience, education, awards | Dusk pink | Free scroll, click and hold | **M5** lifts away |
+| 5 | Arsenal | Skills | White | Pinned, ~100vh | Hard cut to black |
+| 6 | Comms Node | How to make contact | Black | Free scroll | Continues |
+| 7 | Footer | Links, CV | Black | **M8** | End |
 
-##### [NEW] `components/ui/BtnAudio.vue`
-- 5-bar waveform visualizer toggle for ambient audio
-- Bars animate (scale Y) when audio is playing
+**Pin budget:** at most 600vh in total. On mobile, pin only Signal and Missions, for about half the distance.
 
-##### [NEW] `components/ui/ProjectCard.vue`
-- Individual project showcase card
-- Hover: image scale, overlay info, corner-cut decorative frame
-- Click: navigates to project detail or external link
-
-##### [NEW] `components/ui/SkillBadge.vue`
-- Monospace-styled skill tag with subtle border and hover glow
-
----
-
-#### Three.js / Canvas (3 components)
-
-##### [NEW] `components/three/HeroScene.vue`
-- Full-viewport Three.js canvas behind the hero section
-- **Scene concept**: Floating particle field or geometric wireframe that reacts to mouse movement
-- Camera parallax effect on mouse move
-- Slow ambient rotation + depth-of-field feel
-- Renders into `#canvas-container` (fixed behind all UI)
-
-##### [NEW] `components/three/ParticleField.ts`
-- Three.js particle system — thousands of tiny dots floating in 3D space
-- Mouse proximity causes particles to scatter/attract
-- Subtle color gradient from accent color at center to fade at edges
-
-##### [NEW] `components/three/SceneManager.ts`
-- Manages renderer, camera, scene lifecycle
-- Handles resize, RAF loop integration, performance throttling
-- Clean disposal on unmount
+**Changes this makes to current content**
+- **First screen:** add "ANJISHNU SRIVASTAVA" and "FULL-STACK & MACHINE LEARNING DEVELOPER" beside "REBUILD THE SIGNAL", plus a "VIEW MISSIONS" button. The hero currently never says whose portfolio it is.
+- **Click and hold:** keep it as a bonus, with a visible "SHOW RECORD" button beside it.
+- **Preloader:** play it once per session, then skip it on return visits.
 
 ---
 
-#### Content Sections (6 components)
+## 5. Mission case studies
 
-##### [NEW] `components/sections/SectionHero.vue`
-- Full-viewport hero with Three.js scene behind
-- Large display text: your name + role/tagline with scramble-in animation
-- Scroll indicator at bottom
-- Dark background, white text, accent color highlights
+KPR backs its homepage with Journal, Media, Gallery and Protocol pages. The useful equivalent here is one page per project at `/missions/[slug]`.
 
-##### [NEW] `components/sections/SectionAbout.vue`
-- Split layout: text block + portrait/avatar image
-- Scramble text reveals on scroll
-- Brief bio, what you do, your approach
-- DotLabel header: `● ABOUT`
+1. **Header:** folder-tab cover, project name, role, year, stack, live and code links
+2. **Problem:** two or three sentences
+3. **What I built:** two or three screenshots or a short clip
+4. **One hard decision:** what was chosen and why
+5. **Result:** a real number or outcome, or leave the section out
+6. **Next mission** link
 
-##### [NEW] `components/sections/SectionProjects.vue`
-- Grid of `ProjectCard` components (2–3 columns on desktop, 1 on mobile)
-- Each card has image, title, tech stack tags, and hover overlay
-- Staggered scroll-reveal entrance animation
-- DotLabel header: `● PROJECTS`
-
-##### [NEW] `components/sections/SectionExperience.vue`
-- Vertical timeline layout
-- Each entry: company/role, date range, brief description
-- Timeline line animates down as user scrolls
-- DotLabel header: `● EXPERIENCE`
-
-##### [NEW] `components/sections/SectionSkills.vue`
-- Grid of `SkillBadge` components grouped by category (Languages, Frameworks, Tools)
-- Staggered reveal on scroll
-- DotLabel header: `● SKILLS`
-
-##### [NEW] `components/sections/SectionContact.vue`
-- Contact CTA with email link, social links (GitHub, LinkedIn, Twitter)
-- Large display text: "Let's work together" with scramble effect
-- Corner-cut CTA button for email
-- DotLabel header: `● CONTACT`
+Opening a card grows it into the page header, and Back returns to the same card in the deck. Content lives in `data/missions/*.json`; no CMS. Only real projects get a page: SignaTech, CreditSight AI, Automated Invoice Processing and The Drift. Copy and notes are in section 10.
 
 ---
 
-#### Footer (1 component)
+## 6. Artwork
 
-##### [NEW] `components/layout/TheFooter.vue`
-- Dark footer matching KPRverse's sectioned layout
-- Columns: navigation links, social links, contact details
-- Monospace typography, uppercase, link-hover effects
-- Copyright + version label at bottom
+KPR is carried by its paintings, so motion alone won't close the gap. Do not build M1 or M3 to final quality on placeholder gradients. All art must be original, commissioned, or generated with rights to use it, in one consistent painted style.
 
----
-
-### Design System (CSS Tokens)
-
-```css
-/* assets/css/tokens.css */
-:root {
-  /* Colors */
-  --cl-bg: #000;
-  --cl-text: #fff;
-  --cl-accent: #c0fb50;        /* Neon green — update per user preference */
-  --cl-accent-blue: #8ca6ff;
-  --cl-muted: rgba(255,255,255,0.4);
-  --cl-line-light: rgba(255,255,255,0.15);
-  --cl-line-dark: rgba(0,0,0,0.15);
-
-  /* Spacing */
-  --frame-pad: 1.6rem;
-  --frame-radius: 0.8rem;
-  --section-gap: 12rem;
-
-  /* Nav / Frame */
-  --nav-height: 4.8rem;
-  --sidebar-width: 6.4rem;
-  --line-thickness: 1px;
-
-  /* Z-index layers */
-  --z-canvas: 0;
-  --z-content: 1;
-  --z-frame: 10;
-  --z-menu: 20;
-  --z-preloader: 30;
-
-  /* Typography */
-  --font-display: 'Space Grotesk', sans-serif;
-  --font-mono: 'JetBrains Mono', monospace;
-}
-```
-
----
-
-### Animation Catalog (What We're Implementing)
-
-| # | Animation | KPRverse Equivalent | Implementation |
+| Priority | Asset | Used in | Notes |
 |---|---|---|---|
-| 1 | **Smooth scroll** | `the-smooth-scroll` + `lerp` | Lenis library |
-| 2 | **Scroll-triggered reveals** | `useScrollTrigger` | GSAP ScrollTrigger |
-| 3 | **Text scramble** | `hacky-text` | Custom `ScrambleText.vue` component |
-| 4 | **Link hover fill** | `link-hover` | `LinkHover.vue` with CSS transform |
-| 5 | **3D particle hero** | Three.js scene | `HeroScene.vue` + `ParticleField.ts` |
-| 6 | **Preloader** | `preloader` | `ThePreloader.vue` with progress tracking |
-| 7 | **Page progress bar** | `the-frame-progress` | `TheFrameProgress.vue` |
-| 8 | **HUD frame overlay** | `the-frame-layer` | `TheFrame.vue` with scoped CSS |
-| 9 | **Menu blur reveal** | `the-menu` filter trick | `TheMenu.vue` with `filter: blur + contrast` |
-| 10 | **Audio waveform toggle** | `btn-audio` | `BtnAudio.vue` with RAF-driven bar animation |
-| 11 | **Timeline scroll animation** | Frame layer masking | GSAP-driven timeline line draw |
-| 12 | **Staggered grid reveal** | Scroll-triggered | GSAP stagger on project cards |
-| 13 | **Mouse parallax** | Three.js camera | Mouse-reactive camera position in hero |
-| 14 | **Cursor blink** | `the-console` | CSS keyframe on contact section terminal accent |
+| 1 | Hero portrait, cut out from its background | Genesis, Origin | Current JPG is flat. Needs a transparent portrait plus a separate background for depth |
+| 1 | Sunset sky | Signal | 2560 px wide |
+| 1 | Foreground mountains, transparent | Signal | Rises over the sky |
+| 1 | Relay vault, night scene | Archive Vault | Full-screen |
+| 2 | Balcony at dusk, 2 layers | Dossier | Character separate from background |
+| 2 | Mission covers, one per project | Missions, case studies | Real screenshots in a shared frame are fine |
+| 3 | Three discipline cards | Arsenal | Crops of the scenes above work |
+| 3 | Share image, 1200×630 | Social links | |
+
+Export as AVIF or WebP with a smaller mobile version. The two current images total about 1.4 MB and should be converted too.
 
 ---
 
-### Phases
+## 7. Build phases
 
-#### Phase 1 — Foundation
-1. Initialize Nuxt 3 project
-2. Set up CSS design tokens, reset, typography
-3. Configure Google Fonts (Space Grotesk + JetBrains Mono)
-4. Install dependencies: `three`, `lenis`, `gsap`
-5. Create Lenis + GSAP client plugins
-6. Create `useRaf`, `useLenis` composables
-7. Build `default.vue` layout with `SmoothScroll` wrapper
+Finish and check each phase before starting the next. No new dependencies are needed.
 
-#### Phase 2 — HUD Frame & Navigation
-8. Build `TheFrame.vue` (border overlay, sidebar, top bar)
-9. Build `TheFrameProgress.vue` (scroll progress)
-10. Build `TheNavDesktop.vue` + `TheNavMobile.vue`
-11. Build `BtnBurger.vue` + `TheMenu.vue` + `MenuNavItem.vue`
+### Phase 1 — Verify and prepare
+- Finish the open checks in `task.md` Segment D.
+- Replace `overflow-x: hidden` with `overflow-x: clip` on the page wrappers, so sticky positioning can work.
+- Add `composables/usePinnedScene.ts`: one place for pinning, scrubbing, mobile distances, reduced motion and cleanup.
+- **Done when:** a test pin holds and releases cleanly on desktop and mobile, scrolling both ways.
 
-#### Phase 3 — Animation System
-12. Build `ScrambleText.vue`
-13. Build `LinkHover.vue`
-14. Build `ScrollReveal.vue`
-15. Build `DotLabel.vue`
-16. Create `useScrollTrigger` composable
+### Phase 2 — Opening sequence
+- M2 docking card, new first-screen content, once-per-session preloader, M7 progress block.
+- **Done when:** the card lands in place without a jump at 1440 px and 375 px, including after a resize.
 
-#### Phase 4 — Three.js Hero
-17. Build `SceneManager.ts` (renderer, camera, resize)
-18. Build `ParticleField.ts` (particle system)
-19. Build `HeroScene.vue` (mount into `#canvas-container`)
-20. Add mouse parallax to camera
+### Phase 3 — Signal and wipe
+- M3 pinned sky, point-cloud terrain, M6 capsule wipe.
+- Load Three.js only as Signal approaches, and stop rendering when it is off screen.
+- **Done when:** the scene plays smoothly in both directions and the first page load does not fetch Three.js.
 
-#### Phase 5 — Content Sections
-21. Build `SectionHero.vue`
-22. Build `SectionAbout.vue`
-23. Build `SectionProjects.vue` + `ProjectCard.vue`
-24. Build `SectionExperience.vue` (timeline)
-25. Build `SectionSkills.vue` + `SkillBadge.vue`
-26. Build `SectionContact.vue`
-27. Build `TheFooter.vue`
+### Phase 4 — Missions
+- M4 deck, `/missions/[slug]` pages, card-to-page transition.
+- **Done when:** a visitor can reach any project by mouse, touch or keyboard, and Back restores their place.
 
-#### Phase 6 — Polish
-28. Build `ThePreloader.vue` + `usePreloader` composable
-29. Build `BtnAudio.vue` + `useAudio` composable + ambient audio
-30. Fine-tune all scroll animations, timings, easings
-31. Mobile responsive pass on all components
-32. SEO: meta tags, OG image, structured data
-33. Performance: lazy-load Three.js, image optimization, code-splitting review
-34. Accessibility: keyboard navigation, focus states, reduced-motion media query
+### Phase 5 — Archive to footer
+- M1 portals, M5 wordmark reveal, M8 footer, scramble labels, hover sounds.
+- **Done when:** every row of the storyboard has its designed exit.
+
+### Phase 6 — Polish and ship
+- Final art and real content, SEO and share image, docs update, performance and accessibility pass, deploy.
+- **Done when:** the checks in section 8 pass on the deployed site.
+
+**If time is short:** ship Phases 1, 2 and 4 with real projects. That is already a strong portfolio; the rest adds spectacle.
 
 ---
 
-## Verification Plan
+## 8. Quality bar
 
-### Automated Tests
-```bash
-# Type-check
-npx nuxi typecheck
+| Area | Target |
+|---|---|
+| Mobile Lighthouse | Performance 80+, Accessibility 95+ |
+| Largest Contentful Paint | Under 2.5 s, measured with the preloader on |
+| Layout shift | Under 0.1 |
+| Motion | No visible stutter on a mid-range phone |
+| Reduced motion | No pins, scrubs or scramble; all content visible |
+| Keyboard | Deck, tabs, menu, dossier and form all usable, with visible focus |
+| No JavaScript | Name, projects and contact still readable |
+| Sizes | 320, 375, 768, 1440 and 1920 px; Chrome, Firefox and Safari |
 
-# Build verification (ensures SSR works)
-npm run build
+---
 
-# Dev server smoke test
-npm run dev
-```
+## 9. Decisions and content needed from the owner
 
-### Manual Verification
-- Open dev server at `localhost:3000`
-- Verify preloader → hero transition
-- Scroll through all 6 sections, confirm scroll-reveal animations fire
-- Test hamburger menu open/close on both desktop and mobile
-- Verify Three.js particle scene renders and responds to mouse
-- Test ambient audio toggle
-- Resize to mobile breakpoints, confirm responsive layout
-- Lighthouse audit for performance and accessibility scores
-- Cross-browser test (Chrome, Firefox, Safari)
+| Needed | Blocks | Suggested default |
+|---|---|---|
+| Project screenshots or clips, and what Anjishnu did on CreditSight AI | Phase 4 | Start with a SignaTech clip |
+| Where the artwork comes from | Final look of Phases 3 and 5 | Start with the four priority 1 pieces |
+| Approval of the copy in section 10 | Phase 2 onwards | Use as written |
+| Which contact email to show, and a CV without the phone number | Phase 6 | Hide the CV button until ready |
+| Contact form delivery | Phase 6 | Form service, with mailto as fallback |
+| Hosting | Phase 6 | Vercel; the URL on the GitHub repo currently returns 404 |
+
+---
+
+## 10. Content sheet (from the résumé)
+
+Source: `resume.pdf`, with project detail from the matching public GitHub repos. Items marked **confirm** are not settled by either source. Phone number and school results stay off the site.
+
+### The story
+All three projects do the same thing: take messy real-world input and turn it into something clear. Scanned invoices become records, scattered payment data becomes an explained score, hand signs become speech. That is what "rebuild the signal" means, so the theme now says something true about the work.
+
+This also moves the positioning. The current copy sells a motion and front-end developer; the résumé shows a **full-stack and machine learning developer**. The site itself proves the front-end side.
+
+### Genesis
+- **Name:** ANJISHNU SRIVASTAVA
+- **Role:** FULL-STACK & MACHINE LEARNING DEVELOPER
+- **Headline:** REBUILD THE SIGNAL (unchanged)
+- **Tagline:** I turn messy real-world input into software people can use.
+- **Buttons:** VIEW MISSIONS · DOWNLOAD CV
+
+### Origin
+> I'm Anjishnu, a computer science undergraduate at ABES Institute of Technology and a web developer at Floydschool. I build full-stack and AI applications: systems that read invoices, explain credit risk and translate sign language.
+
+### Signal
+- **Statement 1:** I BUILD SYSTEMS THAT FIND THE SIGNAL IN THE NOISE.
+- **Statement 2:** FROM RAW INPUT TO A CLEAR ANSWER.
+- **Stats** (replace all four placeholders; "99.9% uptime" goes):
+
+| Value | Label | Basis |
+|---|---|---|
+| 3 | AI SYSTEMS BUILT | The three projects below |
+| 3 | ROLES HELD | Floydschool, CodeAlpha, Perservex |
+| 3 | COMPETITION PLACINGS | Achievements below |
+| 20 | SIGNS IN THE ISL VOCABULARY | `demo-signatech` README |
+
+### Missions
+Deck order puts the strongest story first.
+
+| # | Mission | Stack | Card summary | Code |
+|---|---|---|---|---|
+| 01 | **SignaTech** | Python, MediaPipe, ONNX / TensorFlow Lite, NLP, WebSockets | Translates Indian Sign Language from a webcam into sentences and speech, in real time. | `Cosmicbeast/signatech` |
+| 02 | **CreditSight AI** | Next.js, FastAPI, LangGraph, XGBoost, SHAP | Scores credit risk for people without a credit history, and shows the reasons behind each score. | `Cosmicbeast/cred-ai` |
+| 03 | **Automated Invoice Processing** | Python, OpenCV, Tesseract OCR, Pandas | Turns invoice images into checked, structured records ready to export. | `Cosmicbeast/Automated-Invoice-Processing` |
+| 04 | **The Drift** | Nuxt 3, GSAP, Three.js | This site. | `Cosmicbeast/Portfolio` |
+
+**Case-study notes**
+
+*SignaTech*
+- **Problem:** people who sign and people who don't have no shared live channel.
+- **Built:** hand tracking → gesture classification → smoothing → sentence building → NLP clean-up → speech.
+- **Contribution:** team project. The README credits Anjishnu with backend, NLP, speech and integration; say so on the page.
+- **Decision to write up:** smoothing predictions over time so the output doesn't flicker between words.
+- **Visual:** a short clip of a sign becoming a sentence. The best demo on the site.
+
+*CreditSight AI*
+- **Problem:** lenders can't assess people with no formal credit history.
+- **Built:** an XGBoost risk model, four parallel LangGraph agents (UPI, income, rental, behaviour), SHAP explanations, and a dashboard with score gauges, borrower history and lender recommendations.
+- **Contribution:** built by Team CredNova for INOUT Hacks 2026. **Confirm** Anjishnu's part.
+- **Must state:** it is a prototype trained on synthetic data. Do not present the README's market or impact figures as results.
+- **Visual:** the score gauge beside its SHAP reasons.
+
+*Automated Invoice Processing*
+- **Problem:** manual invoice entry is slow and error-prone.
+- **Built:** image clean-up → OCR → parsing → checks on arithmetic, dates and missing fields → CSV export.
+- **Context:** matches the Perservex internship work. **Confirm** they are the same project, and that it can be shown.
+- **Visual:** a before-and-after of a scanned invoice and its extracted record.
+
+No project has a measured result yet. Leave the Result block out until there is one, such as accuracy on a test set.
+
+### Archive: service record
+
+| Status | Period | Role | Organisation | Note |
+|---|---|---|---|---|
+| Active | SEPT 2026 — NOW | Web Developer | Floydschool | Building and maintaining web application features with the development team. |
+| Completed | JUN — JUL 2026 | Python Programming Intern | CodeAlpha | Built an OCR and CNN project that recognises text and characters in images. |
+| Completed | APR — JUN 2026 | Machine Learning Intern | Perservex | Built an invoice pipeline with OpenCV, Tesseract OCR and Pandas. |
+| Active | 2024 — 2028 | B.Tech, Computer Science and Engineering | ABES Institute of Technology | |
+
+Drop the "OPEN SLOT / YOUR TEAM?" row, or move that line to Comms Node.
+
+**New block, "Commendations"**, below the record:
+- **Winner, Sensor Technology** — SciTech Fare 1.0, for a smart garbage segregation system
+- **2nd place** — Code-e-Baazigar, timed data structures and algorithms contest
+- **2nd runner-up, Bug-sense** — Hack-A-Thon-2k26, IMS Ghaziabad, for finding website errors and security vulnerabilities
+
+### Arsenal
+Still three cards, so M5 works unchanged. The disciplines change to match the résumé.
+
+| Card | Skills |
+|---|---|
+| **INTELLIGENCE** | Python, XGBoost, SHAP, LangGraph, OpenCV, Tesseract OCR, TensorFlow Lite, ONNX, NLP |
+| **INTERFACE** | JavaScript, React, Next.js, HTML / CSS, Bootstrap, Flutter, UI/UX |
+| **SYSTEMS** | FastAPI, WebSockets, Java, C, Data structures and algorithms, OOP, Git |
+
+Vue, Nuxt, GSAP and Three.js appear on The Drift's mission card, where the site is the evidence. Remove Node.js, Data modelling and CI / Deploys unless confirmed. Leave out soft skills; the work should show them.
+
+### Comms and footer
+- **LinkedIn:** `https://linkedin.com/in/Anjishnu-srivastava`
+- **GitHub:** `https://github.com/cosmicbeast`
+- **X:** not on the résumé, so remove it unless there is an account.
+- **Email:** the site says `contact@cosmicbeast.dev`; the résumé uses a Gmail address. **Confirm** which one receives mail.
+- **CV button:** link a web copy without the phone number.
+
+### Fix before linking to the work
+- `Automated-Invoice-Processing`: the README still opens with "Here is your README.md file…" and has "Your Name" as author.
+- `cred-ai`: the README describes an API and dashboard that are not in the repo. Add them or link to where they live.
+- **Name:** the résumé says "Cred Sight AI", the README "CreditSight AI". Use one everywhere.
+- **SignaTech tools:** the résumé lists YOLO; the README describes MediaPipe. Match them.
+- **Résumé summary:** it mentions document classification, but no listed project covers it.
+- **SciTech Fare:** check whether the event name is spelled "Fair".

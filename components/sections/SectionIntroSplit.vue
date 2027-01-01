@@ -1,16 +1,14 @@
 <script setup lang="ts">
-// SectionIntroSplit: Chapter 02 3-Column Asymmetric Narrative Split
+// SectionIntroSplit: Origin story beside the card that arrives from the hero
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import FolderTabCard from '~/components/cards/FolderTabCard.vue'
-import AssetSlot from '~/components/ui/AssetSlot.vue'
 import { useStoryState } from '~/composables/useStoryState'
 import { useParallax } from '~/composables/useParallax'
 import storyData from '~/data/story.json'
 
 const sectionRef = ref<HTMLElement | null>(null)
 const storyColRef = ref<HTMLElement | null>(null)
-const guardianColRef = ref<HTMLElement | null>(null)
 const videoPillRef = ref<HTMLElement | null>(null)
 const { setChapter, setTheme } = useStoryState()
 const { initSectionParallax } = useParallax()
@@ -26,11 +24,11 @@ onMounted(() => {
       start: 'top center',
       end: 'bottom center',
       onEnter: () => {
-        setChapter('project')
+        setChapter('genesis')
         setTheme('light')
       },
       onEnterBack: () => {
-        setChapter('project')
+        setChapter('genesis')
         setTheme('light')
       }
     })
@@ -57,7 +55,7 @@ onMounted(() => {
     )
 
     // Layered Parallax System driven by parallax-config.json
-    initSectionParallax('chapter-intro', sectionRef.value)
+    initSectionParallax('chapter-origin', sectionRef.value)
   }, sectionRef.value)
 })
 
@@ -68,7 +66,7 @@ onUnmounted(() => {
 
 <template>
   <section
-    id="chapter-intro"
+    id="chapter-origin"
     ref="sectionRef"
     class="stage-intro"
     aria-label="Chapter 02: Narrative Split"
@@ -76,71 +74,31 @@ onUnmounted(() => {
     <div class="intro-grid">
       <!-- Left Column: Story Lore & Video Pill -->
       <div ref="storyColRef" class="intro-col intro-col--story">
-        <span class="label-mono intro-index">{{ storyData.chapters.project.index }}</span>
+        <span class="label-mono intro-index">{{ storyData.chapters.origin.index }}</span>
         <h2 class="display-h1 intro-headline">
-          {{ storyData.chapters.project.headline }}
+          {{ storyData.chapters.origin.headline }}
         </h2>
         
         <!-- Surveillance Media Pill -->
         <div ref="videoPillRef" class="intro-media-pill">
           <div class="pill-scanlines" />
           <div class="pill-runner-figure" />
-          <span class="pill-label telemetry-mono">{{ storyData.chapters.project.videoLabel }}</span>
+          <span class="pill-label telemetry-mono">{{ storyData.chapters.origin.videoLabel }}</span>
         </div>
 
         <p class="intro-copy">
-          {{ storyData.chapters.project.description }}
+          {{ storyData.chapters.origin.description }}
         </p>
       </div>
 
-      <!-- Center Column: Secondary Card View -->
-      <div class="intro-col intro-col--center">
+      <!-- Right Column: landing spot for the hero card -->
+      <div id="origin-dock" class="intro-col intro-col--dock">
         <FolderTabCard
-          badge="• DECIMAL CARD"
+          :badge="storyData.chapters.genesis.badge"
           image="/images/hero-protagonist.jpg"
-          alt="Decimal Protagonist Card"
+          :alt="storyData.chapters.genesis.alt"
           :interactive="true"
         />
-      </div>
-
-      <!-- Right Column: Tall Spire Guardian Perspective -->
-      <div ref="guardianColRef" class="intro-col intro-col--guardian">
-        <div class="spire-warrior-card">
-          <div class="spire-warrior-inner">
-            <AssetSlot
-              asset-id="asset_card_spire_warrior"
-              filename="card-spire-warrior.jpg"
-              aspect-ratio="9 / 16"
-              alt="Cathedral Spire Guardian Warrior"
-              loading="lazy"
-            >
-              <svg viewBox="0 0 300 500" fill="none" class="spire-warrior-svg" aria-label="Cathedral Spire Guardian">
-                <defs>
-                  <linearGradient id="spireBeamGrad" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stop-color="#C0FB50" stop-opacity="0.95" />
-                    <stop offset="50%" stop-color="#8CA6FF" stop-opacity="0.65" />
-                    <stop offset="100%" stop-color="#5E4B8B" stop-opacity="0.2" />
-                  </linearGradient>
-                  <radialGradient id="guardianAura" cx="50%" cy="40%" r="50%">
-                    <stop offset="0%" stop-color="#8CA6FF" stop-opacity="0.4" />
-                    <stop offset="100%" stop-color="#241D35" stop-opacity="0" />
-                  </radialGradient>
-                </defs>
-                <!-- Cathedral Energy Spire in background -->
-                <rect x="90" y="20" width="120" height="480" fill="url(#spireBeamGrad)" opacity="0.4" />
-                <line x1="150" y1="0" x2="150" y2="500" stroke="#C0FB50" stroke-width="2" />
-                <circle cx="150" cy="180" r="80" fill="url(#guardianAura)" />
-                <!-- Armored warrior silhouette holding energy broadsword -->
-                <path d="M120 220 L180 220 L200 320 L100 320 Z" fill="#181524" />
-                <circle cx="150" cy="180" r="28" fill="#241D35" />
-                <!-- Glowing Energy Broadsword -->
-                <rect x="195" y="140" width="12" height="240" rx="3" fill="#8CA6FF" />
-                <line x1="201" y1="130" x2="201" y2="390" stroke="#FFFFFF" stroke-width="2" />
-              </svg>
-            </AssetSlot>
-          </div>
-          <span class="label-mono spire-card-caption">{{ storyData.chapters.project.guardianLabel }}</span>
-        </div>
       </div>
     </div>
   </section>
@@ -151,7 +109,7 @@ onUnmounted(() => {
   position: relative;
   min-height: 100vh;
   background-color: var(--color-bg-white);
-  padding: 14rem clamp(2rem, 5vw, 6rem);
+  padding: 14rem var(--content-pad);
   display: flex;
   align-items: center;
   transition: background-color var(--transition-theme);
@@ -169,7 +127,7 @@ onUnmounted(() => {
 
 @media (min-width: 992px) {
   .intro-grid {
-    grid-template-columns: 1.2fr 1fr 1fr;
+    grid-template-columns: 1.3fr 1fr;
     gap: 5rem;
   }
 }
@@ -187,7 +145,7 @@ onUnmounted(() => {
 
 .intro-headline {
   margin: 0;
-  max-width: 54.0rem;
+  max-width: 68.0rem;
   line-height: 0.94;
 }
 
@@ -242,59 +200,21 @@ onUnmounted(() => {
 }
 
 .intro-copy {
-  max-width: 34rem;
-  color: var(--theme-text-muted);
+  max-width: 48rem;
+  color: rgba(0, 0, 0, 0.7);
   line-height: 1.6;
 }
 
-.intro-col--center {
-  display: flex;
-  justify-content: center;
+.intro-col--dock {
+  justify-self: center;
+  width: min(38.0rem, 48vh);
 }
 
-.intro-col--guardian {
-  display: flex;
-  justify-content: center;
-}
-
-.spire-warrior-card {
-  position: relative;
-  width: 100%;
-  max-width: 34.0rem;
-  height: clamp(44.0rem, 50vw, 64.0rem);
-  display: flex;
-  flex-direction: column;
-  gap: 1.2rem;
-}
-
-@media (min-width: 992px) {
-  .spire-warrior-card {
-    height: 64.0rem;
+/* Stacked layout: the card lands first, so it never crosses the text */
+@media (max-width: 991px) {
+  .intro-col--dock {
+    order: -1;
+    width: min(58vw, 32vh);
   }
-}
-
-.spire-warrior-inner {
-  width: 100%;
-  height: 100%;
-  background: radial-gradient(circle at 50% 30%, #DED7F2 0%, #BDB2DC 100%);
-  border-radius: var(--menu-radius);
-  overflow: hidden;
-  box-shadow: 0 16px 40px rgba(94, 75, 139, 0.16);
-  transform: perspective(1000px) rotateY(-4deg) rotateX(2deg);
-  transition: transform var(--transition-normal);
-}
-
-.spire-warrior-inner:hover {
-  transform: perspective(1000px) rotateY(0deg) rotateX(0deg) scale(1.02);
-}
-
-.spire-warrior-svg {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.spire-card-caption {
-  font-size: 1.1rem;
 }
 </style>

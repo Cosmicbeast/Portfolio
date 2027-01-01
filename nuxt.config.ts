@@ -12,7 +12,7 @@ export default defineNuxtConfig({
 
   app: {
     head: {
-      title: 'Cosmicbeast — Creative Developer & System Architect',
+      title: 'Anjishnu Srivastava — Full-Stack & Machine Learning Developer',
       htmlAttrs: {
         lang: 'en'
       },
@@ -21,15 +21,22 @@ export default defineNuxtConfig({
         { name: 'viewport', content: 'width=device-width, initial-scale=1, maximum-scale=5' },
         {
           name: 'description',
-          content: 'Immersive developer portfolio inspired by futuristic HUD aesthetics, Three.js 3D WebGL scenes, smooth scroll physics, and cinematic UI experiences.'
+          content: 'Portfolio of Anjishnu Srivastava: full-stack and machine learning projects in sign-language translation, credit risk and invoice processing.'
         },
         { name: 'theme-color', content: '#000000' },
-        { property: 'og:title', content: 'Cosmicbeast — Creative Developer & System Architect' },
+        { property: 'og:title', content: 'Anjishnu Srivastava — Full-Stack & Machine Learning Developer' },
         {
           property: 'og:description',
-          content: 'Immersive developer portfolio with Three.js 3D interactive hero, smooth physics scrolling, and cinematic cyber HUD architecture.'
+          content: 'Full-stack and machine learning projects in sign-language translation, credit risk and invoice processing.'
         },
         { property: 'og:type', content: 'website' }
+      ],
+      script: [
+        // Runs before first paint so returning visitors never see the boot screen flash
+        { innerHTML: "try{if(sessionStorage.getItem('drift-entered')==='1')document.documentElement.classList.add('drift-entered')}catch(e){}" }
+      ],
+      noscript: [
+        { innerHTML: '<style>.the-preloader{display:none!important}</style>' }
       ],
       link: [
         { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' },
